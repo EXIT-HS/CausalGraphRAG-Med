@@ -1,0 +1,14 @@
+{
+  "total_articles": 237,
+  "per_domain": {
+    "vascular_bp_ad": 60,
+    "metabolic_glucose_ad": 58,
+    "lipid_neuroimmune_ad": 60,
+    "neuroimmune_pd_swedd": 59
+  },
+  "year_range": [
+    "1986",
+    "2024"
+  ],
+  "median_citations": 303
+}

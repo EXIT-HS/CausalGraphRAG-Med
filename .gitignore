@@ -1,0 +1,46 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Restricted clinical cohorts, raw 3D-MRI volumes & large cached tensors
+data/raw/
+data/external/*
+!data/external/pubmed/
+data/processed/cohort_cache/
+data/processed/agent_cache/
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX intermediate build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

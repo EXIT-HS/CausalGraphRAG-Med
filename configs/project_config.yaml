@@ -1,0 +1,86 @@
+project:
+  name: CausalGraphRAG-Med
+  title: "CausalGraphRAG-Med: Causal GraphRAG Agent and Text-Attributed Graph-LLM for Knowledge-Guided Multimodal Neurodegenerative Diagnosis"
+  seeds: [11, 23, 37, 51, 67]
+  epochs: 200
+  bootstrap_resamples: 10000
+  random_seed_stats: 2026
+  mri_extractor_seed: 2026
+
+paths:
+  project_root: "."
+  data_root: "./data/raw"
+  baseline_repo: "./data/external/DemRKG-model"
+  baseline_analysis: "./data/external/DemRKG-model/clinicalKG/analysis"
+  ad_kg_root: "./data/external/DemRKGL_KG"
+  clinical_csv_root: "./data/raw/clinical_csv"
+  python_gpu_exe: "python"
+
+cohorts:
+  ADNI:
+    num_classes: 3
+    classes: ["NC", "MCI", "AD"]
+    auc_mode: "ovr"
+  AIBL:
+    num_classes: 3
+    classes: ["NC", "MCI", "AD"]
+    auc_mode: "ovr"
+  NACC:
+    num_classes: 3
+    classes: ["NC", "MCI", "AD"]
+    auc_mode: "ovr"
+  PPMI:
+    num_classes: 4
+    classes: ["PD", "Control", "SWEDD", "Prodromal"]
+    auc_mode: "ovr"
+
+llm:
+  primary_model: "gpt-4o-mini"
+  mid_model: "gpt-4.1-mini"
+  flagship_model: "gpt-4o"
+  embedding_model: "text-embedding-3-small"
+  max_budget_usd: 25.0
+  # Reference pricing (USD per 1M tokens) for automated cost tracking & bubble chart
+  pricing_per_1m:
+    gpt-4o-mini: {input: 0.15, output: 0.60, params_b_est: 8.0}
+    gpt-4.1-mini: {input: 0.40, output: 1.60, params_b_est: 20.0}
+    gpt-4o: {input: 2.50, output: 10.00, params_b_est: 200.0}
+    text-embedding-3-small: {input: 0.02, output: 0.0, params_b_est: 0.3}
+
+causal_domains:
+  vascular_blood_pressure:
+    - "hypertension"
+    - "hypertensive disorder"
+    - "cerebral infarction"
+    - "Ischemic stroke"
+    - "stroke disorder"
+    - "atrial fibrillation (disease)"
+    - "vascular dementia"
+    - "cerebrovascular"
+  metabolic_glucose_lipid:
+    - "type 2 diabetes mellitus"
+    - "diabetes mellitus"
+    - "Hypercholesterolemia"
+    - "hyperlipidemia"
+    - "Abnormal circulating cholesterol concentration"
+    - "insulin resistance"
+    - "cellular response to glucose stimulus"
+    - "lipid metabolism"
+    - "APOE"
+  neuroimmune_inflammation:
+    - "neuroinflammatory response"
+    - "microglial cell activation"
+    - "positive regulation of microglial cell activation"
+    - "TREM2"
+    - "IL6"
+    - "IL6R"
+    - "TNF"
+    - "TNFRSF1A"
+    - "IL1B"
+    - "NLRP3"
+    - "GFAP"
+    - "CD33"
+    - "CLU"
+    - "CR1"
+    - "INPP5D"
+    - "regulation of cytokine production involved in inflammatory response"

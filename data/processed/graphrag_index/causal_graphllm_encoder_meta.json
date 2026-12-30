@@ -1,0 +1,7 @@
+{
+  "params": 597248,
+  "train_sec": 7.6,
+  "num_nodes": 8774,
+  "num_edges": 115891,
+  "num_rels": 29
+}

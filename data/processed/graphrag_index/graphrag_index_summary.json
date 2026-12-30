@@ -1,0 +1,47 @@
+{
+  "total_nodes": 8774,
+  "total_edges": 58387,
+  "edges_by_origin": {
+    "PrimeKG": 57504,
+    "EuropePMC_Causal": 870,
+    "Curated_Causal_Constraint": 13
+  },
+  "nodes_by_type": {
+    "gene/protein": 4295,
+    "effect/phenotype": 427,
+    "disease": 2259,
+    "molecular_function": 132,
+    "cellular_component": 153,
+    "biological_process": 1077,
+    "pathway": 61,
+    "anatomy": 155,
+    "risk_factor": 103,
+    "phenotype": 109,
+    "drug": 1,
+    "lipid_apoe": 1,
+    "pathology": 1
+  },
+  "leiden_l0_communities": 167,
+  "leiden_l0_modularity": 0.3806,
+  "leiden_l1_communities": 171,
+  "leiden_l1_modularity": 0.4837,
+  "summarized_communities": 40,
+  "communities_by_axis": {
+    "neuroimmune_inflammation": 14,
+    "clinical_phenotype": 11,
+    "general_neurobiology": 11,
+    "lipid_apoe": 2,
+    "metabolic_glucose | vascular_bp | neuroimmune_inflammation": 1,
+    "parkinson_dopaminergic": 1
+  },
+  "entity_embedding_shape": [
+    8774,
+    1536
+  ],
+  "community_embedding_shape": [
+    40,
+    1536
+  ],
+  "elapsed_sec": 94.8,
+  "cumulative_api_spend_usd": 0.1174
+}

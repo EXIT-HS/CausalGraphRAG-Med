@@ -1,0 +1,1143 @@
+[
+  {
+    "community_id": "L0_C2",
+    "level": "L0",
+    "raw_cid": 2,
+    "size": 447,
+    "causal_edge_count": 464,
+    "primekg_edge_count": 172,
+    "top_entities": [
+      "Alzheimer disease",
+      "hypertension",
+      "neuroinflammatory response",
+      "TNF",
+      "microglial cell activation",
+      "insulin resistance",
+      "cerebral amyloid angiopathy",
+      "CST3",
+      "ABCA7",
+      "ECE1",
+      "regulation of mitochondrial fission",
+      "Morphological central nervous system abnormality",
+      "hyperlipidemia",
+      "prodromal Parkinson disease",
+      "vascular cognitive impairment"
+    ],
+    "title": "Hypertension and Neuroinflammation in Alzheimer's Disease",
+    "axis": "neuroimmune_inflammation",
+    "summary": "Hypertension and insulin resistance are critical factors contributing to the pathogenesis of Alzheimer's disease through mechanisms involving neuroinflammation and vascular damage. Key hub genes such as TNF and ABCA7 are implicated in these processes, highlighting their potential as biomarkers for Alzheimer's disease and related cognitive impairments.",
+    "causal_chains": [
+      "hypertension -> vascular damage -> Alzheimer disease",
+      "insulin resistance -> disrupted glucose metabolism -> Alzheimer disease",
+      "microglial cell activation -> increased neuroinflammation -> Alzheimer disease"
+    ]
+  },
+  {
+    "community_id": "L0_C1",
+    "level": "L0",
+    "raw_cid": 1,
+    "size": 2818,
+    "causal_edge_count": 116,
+    "primekg_edge_count": 17092,
+    "top_entities": [
+      "Seizure",
+      "Global developmental delay",
+      "Autosomal recessive inheritance",
+      "Intellectual disability",
+      "Cognitive impairment",
+      "Hypotonia",
+      "Parkinson disease",
+      "Anxiety",
+      "Depressivity",
+      "Sleep disturbance",
+      "Ataxia",
+      "Autosomal dominant inheritance",
+      "Dementia",
+      "Irritability",
+      "Short stature"
+    ],
+    "title": "Cognitive Impairment in Parkinson's Disease",
+    "axis": "clinical_phenotype",
+    "summary": "Cognitive impairment is a significant consequence of Parkinson's disease, exacerbated by factors such as GBA mutations and aging. The interplay between neurodegenerative processes and behavioral abnormalities, including anxiety and depression, highlights the complexity of managing cognitive decline in affected individuals.",
+    "causal_chains": [
+      "GBA mutation -> Parkinson disease -> Cognitive impairment",
+      "Parkinson disease -> Cognitive impairment -> Dementia",
+      "Higher glucose levels -> Dementia -> Cognitive impairment"
+    ]
+  },
+  {
+    "community_id": "L0_C0",
+    "level": "L0",
+    "raw_cid": 0,
+    "size": 5012,
+    "causal_edge_count": 47,
+    "primekg_edge_count": 36704,
+    "top_entities": [
+      "multi-cellular organism",
+      "prefrontal cortex",
+      "esophagus",
+      "APP",
+      "dorsolateral prefrontal cortex",
+      "small intestine",
+      "schizophrenia",
+      "LRRK2",
+      "SNCA",
+      "bipolar disorder",
+      "APOE",
+      "PSEN1",
+      "MAPT",
+      "protein binding",
+      "testis"
+    ],
+    "title": "APOE and LRRK2 in Neurodegeneration",
+    "axis": "neuroimmune_inflammation",
+    "summary": "APOE4 exacerbates tau-mediated neurodegeneration and TNF-α secretion, contributing to Alzheimer's disease pathology. LRRK2 mediates neuronal toxicity and mitochondrial dysfunction, linking Parkinson's disease with neuroinflammatory processes. These mechanisms highlight potential therapeutic targets for AD and PD.",
+    "causal_chains": [
+      "APOE -> tau-mediated neurodegeneration -> neuroinflammation",
+      "LRRK2 -> neuronal toxicity -> mitochondrial dysfunction",
+      "Alzheimer amyloid pathology -> type 2 diabetes mellitus -> β-amyloid exclusion"
+    ]
+  },
+  {
+    "community_id": "L0_C10",
+    "level": "L0",
+    "raw_cid": 10,
+    "size": 5,
+    "causal_edge_count": 4,
+    "primekg_edge_count": 0,
+    "top_entities": [
+      "SGLT2 inhibitors",
+      "M2 macrophage polarization",
+      "NLRP3 inflammasome inhibition",
+      "cerebral BDNF",
+      "proinflammatory cytokines"
+    ],
+    "title": "SGLT2 Inhibitors and Neuroinflammation",
+    "axis": "neuroimmune_inflammation",
+    "summary": "SGLT2 inhibitors exhibit neuroprotective effects by reducing proinflammatory cytokines and promoting M2 macrophage polarization, which may mitigate neuroinflammation. Additionally, these inhibitors enhance cerebral BDNF levels and inhibit the NLRP3 inflammasome, suggesting a multifaceted role in neuroprotection relevant to Alzheimer's disease and related disorders.",
+    "causal_chains": [
+      "SGLT2 inhibitors -> proinflammatory cytokines -> neuroinflammation",
+      "SGLT2 inhibitors -> M2 macrophage polarization -> anti-inflammatory effects",
+      "SGLT2 inhibitors -> NLRP3 inflammasome inhibition -> neuroinflammatory responses"
+    ]
+  },
+  {
+    "community_id": "L0_C4",
+    "level": "L0",
+    "raw_cid": 4,
+    "size": 9,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 14,
+    "top_entities": [
+      "vasodilation",
+      "MKKS",
+      "intracellular transport",
+      "striatum development",
+      "ATG5",
+      "HPRT1",
+      "RAB14",
+      "AFTPH",
+      "PLOD3"
+    ],
+    "title": "Vasodilation and Intracellular Transport in Neurobiology",
+    "axis": "general_neurobiology",
+    "summary": "This community highlights the interplay between vasodilation and intracellular transport processes, primarily mediated by key proteins such as MKKS and ATG5. These mechanisms are crucial for striatum development and may have implications for neurodegenerative conditions like Alzheimer's Disease and Parkinson's Disease.",
+    "causal_chains": [
+      "MKKS -> intracellular transport -> vasodilation",
+      "ATG5 -> vasodilation -> striatum development",
+      "HPRT1 -> striatum development -> MKKS"
+    ]
+  },
+  {
+    "community_id": "L0_C3",
+    "level": "L0",
+    "raw_cid": 3,
+    "size": 9,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 13,
+    "top_entities": [
+      "regulation of CAMKK-AMPK signaling cascade",
+      "regulation of calcium-mediated signaling",
+      "positive regulation of calcium-mediated signaling",
+      "positive regulation of CAMKK-AMPK signaling cascade",
+      "CD4",
+      "GBP1",
+      "negative regulation of CAMKK-AMPK signaling cascade",
+      "P2RX4",
+      "PDK2"
+    ],
+    "title": "CAMKK-AMPK Signaling in Calcium Regulation",
+    "axis": "general_neurobiology",
+    "summary": "The CAMKK-AMPK signaling cascade plays a crucial role in regulating calcium-mediated signaling, which is essential for various cellular processes. Key entities such as CD4, GBP1, and P2RX4 are involved in the positive regulation of this pathway, potentially influencing neurobiological functions relevant to neurodegenerative diseases like Alzheimer's and Parkinson's. Understanding these mechanisms may provide insights into therapeutic targets for AD/MCI/PD.",
+    "causal_chains": [
+      "CD4 -> positive regulation of calcium-mediated signaling -> CAMKK-AMPK signaling cascade",
+      "GBP1 -> regulation of calcium-mediated signaling -> CAMKK-AMPK signaling cascade",
+      "P2RX4 -> positive regulation of calcium-mediated signaling -> CAMKK-AMPK signaling cascade"
+    ]
+  },
+  {
+    "community_id": "L0_C5",
+    "level": "L0",
+    "raw_cid": 5,
+    "size": 6,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 10,
+    "top_entities": [
+      "Impaired executive functioning",
+      "Impaired ability to organize",
+      "Impaired ability to plan",
+      "Impaired ability to shift attention",
+      "Impaired self monitoring",
+      "Impaired task monitoring"
+    ],
+    "title": "Cognitive Impairment Mechanisms in Executive Functioning",
+    "axis": "clinical_phenotype",
+    "summary": "Impaired executive functioning is a central phenotype characterized by deficits in planning, organization, attention shifting, self-monitoring, and task monitoring. These interrelated impairments suggest a complex network of cognitive dysfunction that may be relevant for diagnosing conditions such as Alzheimer's Disease (AD) and Mild Cognitive Impairment (MCI). Understanding these relationships can aid in identifying targeted interventions for cognitive rehabilitation.",
+    "causal_chains": [
+      "Impaired executive functioning -> Impaired ability to plan -> Impaired executive functioning",
+      "Impaired executive functioning -> Impaired ability to organize -> Impaired executive functioning",
+      "Impaired executive functioning -> Impaired ability to shift attention -> Impaired executive functioning"
+    ]
+  },
+  {
+    "community_id": "L0_C6",
+    "level": "L0",
+    "raw_cid": 6,
+    "size": 6,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 8,
+    "top_entities": [
+      "hematopoietic stem cell proliferation",
+      "homeostasis of number of cells",
+      "SART3",
+      "ARIH2",
+      "MECOM",
+      "WDR48"
+    ],
+    "title": "Hematopoietic Stem Cell Regulation Insights",
+    "axis": "general_neurobiology",
+    "summary": "This report highlights the critical role of hematopoietic stem cell proliferation in maintaining cellular homeostasis, with key hub genes SART3, ARIH2, MECOM, and WDR48 implicated in these processes. Understanding these mechanisms may provide insights into neurobiological conditions such as Alzheimer's Disease (AD) and Parkinson's Disease (PD), where cellular dysregulation is a concern.",
+    "causal_chains": [
+      "SART3 -> hematopoietic stem cell proliferation -> homeostasis of number of cells",
+      "ARIH2 -> hematopoietic stem cell proliferation -> homeostasis of number of cells",
+      "MECOM -> hematopoietic stem cell proliferation -> homeostasis of number of cells"
+    ]
+  },
+  {
+    "community_id": "L0_C7",
+    "level": "L0",
+    "raw_cid": 7,
+    "size": 6,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 8,
+    "top_entities": [
+      "positive regulation of autophagy of mitochondrion in response to mitochondrial depolarization",
+      "positive regulation of proteolysis involved in cellular protein catabolic process",
+      "ATP5IF1",
+      "HK2",
+      "MUL1",
+      "RGN"
+    ],
+    "title": "Mitochondrial Autophagy and Proteolysis Regulation",
+    "axis": "general_neurobiology",
+    "summary": "This community highlights the critical roles of mitochondrial autophagy and proteolysis in cellular health, particularly in response to mitochondrial depolarization. Key hub genes such as HK2, MUL1, and ATP5IF1 are central to these processes, suggesting their potential relevance in neurodegenerative conditions like Alzheimer's Disease (AD) and Parkinson's Disease (PD). Understanding these mechanisms may inform therapeutic strategies targeting mitochondrial dysfunction.",
+    "causal_chains": [
+      "HK2 -> positive regulation of autophagy of mitochondrion in response to mitochondrial depolarization -> mitochondrial health",
+      "MUL1 -> positive regulation of autophagy of mitochondrion in response to mitochondrial depolarization -> mitochondrial health",
+      "ATP5IF1 -> positive regulation of proteolysis involved in cellular protein catabolic process -> cellular protein homeostasis"
+    ]
+  },
+  {
+    "community_id": "L0_C9",
+    "level": "L0",
+    "raw_cid": 9,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 7,
+    "top_entities": [
+      "import into cell",
+      "ITGA4",
+      "endocytic hemoglobin import into cell",
+      "neurotransmitter uptake",
+      "ubiquitin-dependent endocytosis"
+    ],
+    "title": "Cellular Import Mechanisms in Neurobiology",
+    "axis": "general_neurobiology",
+    "summary": "The community highlights the critical role of cellular import processes, particularly through ITGA4, in neurotransmitter uptake and hemoglobin endocytosis. These mechanisms are essential for maintaining cellular homeostasis and may influence neurodegenerative conditions such as Alzheimer's Disease (AD) and Parkinson's Disease (PD) by affecting neuronal function and viability.",
+    "causal_chains": [
+      "ITGA4 -> import into cell -> neurotransmitter uptake",
+      "import into cell -> endocytic hemoglobin import into cell -> import into cell",
+      "import into cell -> ubiquitin-dependent endocytosis -> neurotransmitter uptake"
+    ]
+  },
+  {
+    "community_id": "L0_C8",
+    "level": "L0",
+    "raw_cid": 8,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 8,
+    "top_entities": [
+      "negative regulation of triglyceride metabolic process",
+      "negative regulation of lipid metabolic process",
+      "negative regulation of triglyceride biosynthetic process",
+      "negative regulation of triglyceride catabolic process",
+      "regulation of triglyceride metabolic process"
+    ],
+    "title": "Regulation of Triglyceride Metabolism",
+    "axis": "lipid_apoe",
+    "summary": "The community focuses on the negative regulation of triglyceride metabolism, highlighting its critical role in lipid homeostasis. Dysregulation of these processes may contribute to metabolic disorders relevant to Alzheimer's Disease (AD) and other neurodegenerative conditions. Understanding these mechanisms could inform therapeutic strategies targeting lipid metabolism in clinical settings.",
+    "causal_chains": [
+      "negative regulation of triglyceride metabolic process -> negative regulation of lipid metabolic process -> regulation of triglyceride metabolic process",
+      "negative regulation of triglyceride biosynthetic process -> negative regulation of triglyceride metabolic process -> negative regulation of triglyceride catabolic process",
+      "regulation of triglyceride metabolic process -> negative regulation of triglyceride metabolic process -> negative regulation of lipid metabolic process"
+    ]
+  },
+  {
+    "community_id": "L1_C5",
+    "level": "L1",
+    "raw_cid": 5,
+    "size": 570,
+    "causal_edge_count": 475,
+    "primekg_edge_count": 644,
+    "top_entities": [
+      "type 2 diabetes mellitus",
+      "Alzheimer disease",
+      "hypertension",
+      "extracellular space",
+      "neuroinflammatory response",
+      "diabetes mellitus (disease)",
+      "TNF",
+      "microglial cell activation",
+      "INSR",
+      "CASP3",
+      "drug-induced liver injury",
+      "extracellular exosome",
+      "Alzheimer disease without neurofibrillary tangles",
+      "HMOX1",
+      "cerebellar degeneration"
+    ],
+    "title": "Diabetes and Hypertension in Alzheimer's Pathogenesis",
+    "axis": "metabolic_glucose | vascular_bp | neuroimmune_inflammation",
+    "summary": "Type 2 diabetes mellitus and hypertension are significant risk factors for Alzheimer's disease, contributing to metabolic dysregulation and vascular damage. Insulin resistance and chronic neuroinflammation exacerbate neurodegenerative processes, highlighting the interplay between metabolic and vascular health in Alzheimer's pathology.",
+    "causal_chains": [
+      "type 2 diabetes mellitus -> insulin resistance -> Alzheimer disease",
+      "hypertension -> vascular damage -> Alzheimer disease",
+      "microglial cell activation -> neuroinflammatory response -> Alzheimer disease"
+    ]
+  },
+  {
+    "community_id": "L1_C4",
+    "level": "L1",
+    "raw_cid": 4,
+    "size": 586,
+    "causal_edge_count": 81,
+    "primekg_edge_count": 2482,
+    "top_entities": [
+      "Parkinson disease",
+      "Dementia",
+      "Memory impairment",
+      "Rigidity",
+      "Bradykinesia",
+      "Dysarthria",
+      "SOD1",
+      "Spasticity",
+      "Hallucinations",
+      "Aphasia",
+      "Apathy",
+      "spinocerebellar ataxia",
+      "Action tremor",
+      "Resting tremor",
+      "Tremor"
+    ],
+    "title": "Parkinson's Disease and Dementia Mechanisms",
+    "axis": "neuroimmune_inflammation",
+    "summary": "Parkinson's disease is linked to various phenotypes such as bradykinesia and dementia, with mechanisms involving mitochondrial dysfunction and GBA mutations contributing to dopamine deficiency. Higher glucose levels and age exacerbate dementia risk, highlighting the interplay between metabolic factors and neurodegenerative processes.",
+    "causal_chains": [
+      "higher glucose levels -> Dementia -> increased risk of cognitive decline",
+      "GBA mutation -> Parkinson disease -> dopamine deficiency",
+      "ageing immune system -> Parkinson disease -> neuroinflammation"
+    ]
+  },
+  {
+    "community_id": "L1_C9",
+    "level": "L1",
+    "raw_cid": 9,
+    "size": 281,
+    "causal_edge_count": 67,
+    "primekg_edge_count": 515,
+    "top_entities": [
+      "Cognitive impairment",
+      "Micrognathia",
+      "RHOA",
+      "congenital nervous system disorder",
+      "cerebral infarction",
+      "FGFR2",
+      "FGFR1",
+      "Growth delay",
+      "FAS",
+      "hypomyelinating leukodystrophy",
+      "xeroderma pigmentosum",
+      "Cleft palate",
+      "High palate",
+      "LAMA2",
+      "PDGFRA"
+    ],
+    "title": "Cognitive Impairment Mechanisms in Neurodegeneration",
+    "axis": "clinical_phenotype",
+    "summary": "Cognitive impairment is linked to various biological mechanisms, including insulin signaling disruptions and amyloid-β clearance, which are critical in Alzheimer's disease and Parkinson's disease. Key hub genes such as RHOA and FGFRs play significant roles in these pathways, highlighting their potential as therapeutic targets for cognitive decline associated with neurodegenerative disorders.",
+    "causal_chains": [
+      "experimental brain diabetes -> cognitive impairment -> disturbances in acetylcholine homeostasis",
+      "insulin -> amyloid β peptide clearance -> cognitive impairment",
+      "APOE*ε4 allele -> cognitive impairment -> prodromal dementia with Lewy bodies"
+    ]
+  },
+  {
+    "community_id": "L1_C7",
+    "level": "L1",
+    "raw_cid": 7,
+    "size": 451,
+    "causal_edge_count": 19,
+    "primekg_edge_count": 1206,
+    "top_entities": [
+      "APOE",
+      "SOD2",
+      "FN1",
+      "STAT3",
+      "CLU",
+      "FOS",
+      "ITGB1",
+      "CAV1",
+      "ABCA1",
+      "LPL",
+      "APOA1",
+      "FMR1",
+      "TCF4",
+      "CAT",
+      "LDLR"
+    ],
+    "title": "APOE's Role in Neurodegeneration Mechanisms",
+    "axis": "neuroimmune_inflammation",
+    "summary": "APOE, particularly the ε4 allele, exacerbates tau-mediated neurodegeneration through increased neuroinflammation and altered cholesterol metabolism. This gene mediates amyloid-beta aggregation and influences microglial responses, which are critical in Alzheimer's disease pathology. Understanding these mechanisms can aid in the diagnosis and therapeutic targeting of AD and related disorders.",
+    "causal_chains": [
+      "APOE4 -> increased tau pathology -> neurodegeneration",
+      "APOE -> cholesterol homeostasis -> Aβ degradation",
+      "APOE -> TNF-α secretion -> neuronal damage"
+    ]
+  },
+  {
+    "community_id": "L1_C2",
+    "level": "L1",
+    "raw_cid": 2,
+    "size": 808,
+    "causal_edge_count": 9,
+    "primekg_edge_count": 4504,
+    "top_entities": [
+      "SNCA",
+      "PSEN1",
+      "MAPT",
+      "TREM2",
+      "PSEN2",
+      "NEFL",
+      "CTNNB1",
+      "DAPK1",
+      "GATA2",
+      "ETS1",
+      "MAPK14",
+      "EGFR",
+      "TP53",
+      "GSK3B",
+      "AKT1"
+    ],
+    "title": "Neuroimmune Modulation and Aging in Dementia",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The interplay between TREM2 and neuroinflammation is crucial in the context of aging-related neurodegenerative diseases. TREM2 mediates inflammatory cytokine release and neuroimmune modulation, which can exacerbate tau pathology and contribute to conditions like Alzheimer's disease and frontotemporal dementia. Key hub genes such as PSEN1 and MAPT highlight the genetic underpinnings of these processes.",
+    "causal_chains": [
+      "TREM2 -> inflammatory cytokine release -> neuroimmune modulation",
+      "aging -> cerebral metabolic rate of oxygen -> biomarker for aging",
+      "anti-inflammatory cytokines -> less tau pathology -> MAPT"
+    ]
+  },
+  {
+    "community_id": "L1_C3",
+    "level": "L1",
+    "raw_cid": 3,
+    "size": 709,
+    "causal_edge_count": 8,
+    "primekg_edge_count": 2446,
+    "top_entities": [
+      "LRRK2",
+      "protein binding",
+      "testis",
+      "UBC",
+      "nucleus",
+      "cytosol",
+      "DNM1L",
+      "cytoplasm",
+      "BCL2",
+      "ACTB",
+      "MET",
+      "CDC42",
+      "SQSTM1",
+      "YWHAZ",
+      "NR3C1"
+    ],
+    "title": "LRRK2's Role in Neurodegeneration",
+    "axis": "parkinson_dopaminergic",
+    "summary": "LRRK2 kinase activity is central to neuronal toxicity and mitochondrial dysfunction in Parkinson's disease. Enhanced LRRK2 activity disrupts mitochondrial protein import and lysosomal function, leading to neurodegeneration. Targeting LRRK2 may provide therapeutic avenues for mitigating dopaminergic neuron loss.",
+    "causal_chains": [
+      "LRRK2 -> neuronal toxicity -> Parkinson's disease",
+      "LRRK2 -> mitochondrial fragmentation -> neuronal toxicity",
+      "LRRK2 -> lysosomal function impairment -> neurodegeneration"
+    ]
+  },
+  {
+    "community_id": "L1_C6",
+    "level": "L1",
+    "raw_cid": 6,
+    "size": 510,
+    "causal_edge_count": 4,
+    "primekg_edge_count": 1621,
+    "top_entities": [
+      "bipolar disorder",
+      "atrial fibrillation (disease)",
+      "frontal cortex",
+      "heart failure",
+      "myocardial infarction",
+      "adult mammalian kidney",
+      "adrenal gland",
+      "transient ischemic attack (disease)",
+      "prostate gland",
+      "pancreas",
+      "mental disorder",
+      "brain",
+      "cerebellar cortex",
+      "heart",
+      "saliva-secreting gland"
+    ],
+    "title": "Neuroinflammation and Cardiovascular Interplay",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The interplay between neuroinflammation and cardiovascular diseases, particularly myocardial infarction, is highlighted by the role of TREM1 in promoting neuroinflammatory cascades and its association with diabetes-related cognitive impairment. Key hub genes such as IL1B and proteins involved in myocardial infarction underscore the relevance of this relationship in understanding cognitive decline in patients with cardiovascular conditions.",
+    "causal_chains": [
+      "TREM1 -> neuroinflammatory cascades -> diabetes-associated cognitive impairment",
+      "microglial lipophagy -> lipid droplet accumulation -> neuroinflammation",
+      "IFN-gamma -> improved recovery -> delirium"
+    ]
+  },
+  {
+    "community_id": "L1_C1",
+    "level": "L1",
+    "raw_cid": 1,
+    "size": 1696,
+    "causal_edge_count": 1,
+    "primekg_edge_count": 10311,
+    "top_entities": [
+      "Seizure",
+      "Global developmental delay",
+      "Autosomal recessive inheritance",
+      "Intellectual disability",
+      "Hypotonia",
+      "Anxiety",
+      "Depressivity",
+      "Sleep disturbance",
+      "Ataxia",
+      "Autosomal dominant inheritance",
+      "Irritability",
+      "Short stature",
+      "Generalized hypotonia",
+      "Unsteady gait",
+      "Strabismus"
+    ],
+    "title": "Behavioral Phenotypes and Hypercholesterolemia",
+    "axis": "clinical_phenotype",
+    "summary": "The community highlights a significant link between hypercholesterolemia and impaired cognitive functions such as working memory. Behavioral phenotypes including anxiety, sleep disturbances, and attention deficits are prevalent, suggesting a complex interplay of genetic and environmental factors in developmental disorders.",
+    "causal_chains": [
+      "Hypercholesterolemia -> Impaired working memory -> Cognitive deficits",
+      "Behavioral abnormality -> Anxiety -> Sleep disturbance",
+      "Sleep disturbance -> Shortened sleep cycle -> Attention deficit hyperactivity disorder"
+    ]
+  },
+  {
+    "community_id": "L1_C8",
+    "level": "L1",
+    "raw_cid": 8,
+    "size": 291,
+    "causal_edge_count": 1,
+    "primekg_edge_count": 607,
+    "top_entities": [
+      "GBA",
+      "PRNP",
+      "SIRT1",
+      "BECN1",
+      "ATP2A2",
+      "HDAC6",
+      "A2M",
+      "DCTN1",
+      "PRKCD",
+      "PSAP",
+      "ASAH1",
+      "PPARA",
+      "GBA2",
+      "LYN",
+      "RPS6KA3"
+    ],
+    "title": "Autophagy and Immune Response in Neurodegeneration",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The community highlights the role of PPARA in regulating autophagy, which is crucial for neuronal health and may influence neurodegenerative diseases. Key hub genes such as GBA and SIRT1 are implicated in pathways affecting immune response and cellular metabolism, linking them to Alzheimer's disease and other neurodegenerative conditions.",
+    "causal_chains": [
+      "PPARA -> autophagy -> neuronal health",
+      "SIRT1 -> paralysis -> neurodegeneration",
+      "LCP1 -> T cell activation -> immune response"
+    ]
+  },
+  {
+    "community_id": "L1_C0",
+    "level": "L1",
+    "raw_cid": 0,
+    "size": 1831,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 11510,
+    "top_entities": [
+      "multi-cellular organism",
+      "prefrontal cortex",
+      "esophagus",
+      "APP",
+      "dorsolateral prefrontal cortex",
+      "small intestine",
+      "schizophrenia",
+      "JUN",
+      "HK1",
+      "KCNN3",
+      "SLC17A7",
+      "CNTNAP2",
+      "DLG4",
+      "EIF3G",
+      "GSN"
+    ],
+    "title": "APP Interactions in Neurobiology and Schizophrenia",
+    "axis": "general_neurobiology",
+    "summary": "The amyloid precursor protein (APP) plays a pivotal role in neurobiology, influencing various pathways linked to schizophrenia and cognitive functions. Key hub genes such as JUN and HK1 are implicated in neuronal signaling and metabolism, highlighting their relevance in neurodegenerative conditions like Alzheimer's Disease (AD) and Mild Cognitive Impairment (MCI). Understanding these interactions may provide insights into potential therapeutic targets for cognitive disorders.",
+    "causal_chains": [
+      "APP -> SENP2 -> Neurotransmitter Regulation",
+      "APP -> JUN -> Neuronal Signaling",
+      "APP -> HK1 -> Metabolic Pathways"
+    ]
+  },
+  {
+    "community_id": "L1_C10",
+    "level": "L1",
+    "raw_cid": 10,
+    "size": 205,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 498,
+    "top_entities": [
+      "Poor appetite",
+      "Hepatomegaly",
+      "Mendelian disease",
+      "Vomiting",
+      "Headache",
+      "Fatigue",
+      "Alcoholism",
+      "Fever",
+      "Splenomegaly",
+      "Weight loss",
+      "MEN1",
+      "cryptococcosis",
+      "Anorexia",
+      "Bardet-Biedl syndrome",
+      "Gastroesophageal reflux"
+    ],
+    "title": "Appetite and Alcoholism in Disease Phenotypes",
+    "axis": "clinical_phenotype",
+    "summary": "The community highlights the significant role of poor appetite and alcoholism as central phenotypes linked to various diseases, including hepatomegaly and classic Hodgkin lymphoma. These phenotypes may serve as critical indicators for diagnosing underlying conditions such as Mendelian diseases and infections, emphasizing the need for clinical awareness in managing symptoms like vomiting and fatigue.",
+    "causal_chains": [
+      "Hepatitis, fulminant viral -> Poor appetite -> Fatigue",
+      "Classic Hodgkin lymphoma -> Poor appetite -> Weight loss",
+      "Staphylococcal pneumonia -> Alcoholism -> Vomiting"
+    ]
+  },
+  {
+    "community_id": "L1_C11",
+    "level": "L1",
+    "raw_cid": 11,
+    "size": 183,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 438,
+    "top_entities": [
+      "fallopian tube",
+      "GFAP",
+      "VIM",
+      "STAT1",
+      "CRYAB",
+      "PRKCB",
+      "S100B",
+      "CAMK2A",
+      "DES",
+      "DGUOK",
+      "KRT17",
+      "MAPK9",
+      "NEFM",
+      "CDK1",
+      "GLUL"
+    ],
+    "title": "Cytoskeletal Dynamics and Neuroinflammation",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The community highlights the role of cytoskeletal proteins, particularly VIM and GFAP, in mediating neuroinflammatory responses. Key pathways involve caspase-mediated cleavage of cytoskeletal proteins, which may contribute to neurodegenerative processes relevant to conditions like Alzheimer's Disease (AD) and Parkinson's Disease (PD). Understanding these mechanisms could inform therapeutic strategies targeting neuroinflammation in neurodegenerative disorders.",
+    "causal_chains": [
+      "VIM -> Caspase-mediated cleavage of cytoskeletal proteins -> Neuroinflammation",
+      "STAT1 -> Double-stranded DNA binding -> Immune response modulation",
+      "GLUL -> Wernicke-Korsakoff syndrome -> Cognitive impairment"
+    ]
+  },
+  {
+    "community_id": "L1_C12",
+    "level": "L1",
+    "raw_cid": 12,
+    "size": 99,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 207,
+    "top_entities": [
+      "TSC1",
+      "MECP2",
+      "PLAT",
+      "CALM1",
+      "DLG1",
+      "PTEN",
+      "CALM3",
+      "MTOR",
+      "TSC2",
+      "NR4A2",
+      "CCND1",
+      "ATXN1",
+      "CDKN1A",
+      "LMNA",
+      "ANK3"
+    ],
+    "title": "Respiratory Dysfunction and Neurodegeneration Links",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The community highlights the interplay between respiratory insufficiency and neurodegenerative processes, particularly through the involvement of MECP2 and PLAT. Key hub genes such as TSC1 and CALM1 suggest a mechanistic link between pulmonary function and neurobiology, relevant for understanding conditions like Alzheimer's disease and related phenotypes.",
+    "causal_chains": [
+      "MECP2 -> Respiratory insufficiency -> Decreased pulmonary function",
+      "Decreased pulmonary function -> MECP2 -> Hypoventilation",
+      "TSC1 -> adult locomotory behavior -> neurodegenerative pathways"
+    ]
+  },
+  {
+    "community_id": "L1_C13",
+    "level": "L1",
+    "raw_cid": 13,
+    "size": 30,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 56,
+    "top_entities": [
+      "PDGFRB",
+      "ANXA1",
+      "HNRNPU",
+      "ADRA2A",
+      "CDKN1B",
+      "GNB1",
+      "CXCR4",
+      "G alpha (i) signalling events",
+      "XPO1",
+      "kinetochore",
+      "positive regulation of membrane protein ectodomain proteolysis",
+      "CXCL12-activated CXCR4 signaling pathway",
+      "G alpha (q) signalling events",
+      "NEPRO",
+      "single-stranded DNA binding"
+    ],
+    "title": "CXCR4 Signaling in Neuroinflammation",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The CXCR4 signaling pathway, activated by CXCL12, plays a crucial role in neuroinflammatory processes, influencing chemotaxis and membrane protein ectodomain proteolysis. Key hub genes such as ANXA1 and PDGFRB are implicated in these pathways, highlighting their potential relevance in neurodegenerative diseases like Alzheimer's and Parkinson's.",
+    "causal_chains": [
+      "CXCL12 -> CXCR4 -> neuroinflammation",
+      "ANXA1 -> G alpha (i) signaling events -> chemotaxis",
+      "HNRNPU -> NEPRO -> neuroinflammatory response"
+    ]
+  },
+  {
+    "community_id": "L1_C14",
+    "level": "L1",
+    "raw_cid": 14,
+    "size": 25,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 51,
+    "top_entities": [
+      "hypothyroidism",
+      "myxedema",
+      "SLC30A10",
+      "CDCA8",
+      "GLIS3",
+      "KDM5C",
+      "PAX8",
+      "DUOX2",
+      "FOXE1",
+      "IYD",
+      "NKX2-1",
+      "TRHR",
+      "TSHR",
+      "short stature-delayed bone age due to thyroid hormone metabolism deficiency",
+      "IgG4-related thyroid disease"
+    ],
+    "title": "Thyroid Dysfunction and Related Disorders",
+    "axis": "clinical_phenotype",
+    "summary": "Thyroid dysfunction, particularly hypothyroidism and myxedema, is linked to various genetic factors including KDM5C, PAX8, and FOXE1. These genes play crucial roles in thyroid hormone metabolism and development, impacting clinical phenotypes such as delayed skeletal maturation and peripheral resistance to thyroid hormones, which are relevant for diagnosing thyroid-related disorders.",
+    "causal_chains": [
+      "KDM5C -> myxedema -> hypothyroidism",
+      "PAX8 -> myxedema -> hypothyroidism",
+      "FOXE1 -> hypothyroidism -> delayed skeletal maturation"
+    ]
+  },
+  {
+    "community_id": "L1_C15",
+    "level": "L1",
+    "raw_cid": 15,
+    "size": 22,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 44,
+    "top_entities": [
+      "genetic nervous system disorder",
+      "HDAC1",
+      "GRIN2A",
+      "speech disorder",
+      "JAG1",
+      "continuous spikes and waves during sleep",
+      "SMAD4",
+      "TTPA",
+      "MFSD2A",
+      "cluster headache, familial",
+      "heritable pulmonary arterial hypertension",
+      "mutism (disease)",
+      "stutter disorder",
+      "communication disorder",
+      "echolalia (disease)"
+    ],
+    "title": "Genetic Disorders and Neurological Phenotypes",
+    "axis": "general_neurobiology",
+    "summary": "This community highlights the interplay between genetic nervous system disorders and various speech and headache disorders, emphasizing the roles of key proteins such as HDAC1 and GRIN2A. The findings suggest potential genetic underpinnings for conditions like heritable pulmonary arterial hypertension and familial cluster headaches, which may inform diagnostic and therapeutic strategies.",
+    "causal_chains": [
+      "SMAD4 -> heritable pulmonary arterial hypertension -> HDAC1",
+      "GRIN2A -> continuous spikes and waves during sleep -> speech disorder",
+      "cluster headache, familial -> genetic nervous system disorder -> Edema"
+    ]
+  },
+  {
+    "community_id": "L1_C16",
+    "level": "L1",
+    "raw_cid": 16,
+    "size": 10,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 19,
+    "top_entities": [
+      "SLC1A1",
+      "SLC1A3",
+      "negative regulation of mitochondrial membrane potential",
+      "L-glutamate import across plasma membrane",
+      "synaptic cleft",
+      "D-aspartate import across plasma membrane",
+      "ARL6IP5",
+      "BNIP3L",
+      "HEBP2",
+      "LAMB2"
+    ],
+    "title": "Glutamate Transport and Mitochondrial Regulation",
+    "axis": "general_neurobiology",
+    "summary": "The community highlights the critical roles of SLC1A1 and SLC1A3 in the import of L-glutamate and D-aspartate across the plasma membrane, which are essential for synaptic function. Additionally, the negative regulation of mitochondrial membrane potential by HEBP2 and BNIP3L suggests a link between excitatory neurotransmission and mitochondrial health, potentially impacting neurodegenerative conditions such as Alzheimer's disease and Parkinson's disease.",
+    "causal_chains": [
+      "SLC1A1 -> L-glutamate import across plasma membrane -> synaptic cleft",
+      "SLC1A3 -> D-aspartate import across plasma membrane -> synaptic cleft",
+      "HEBP2 -> negative regulation of mitochondrial membrane potential -> mitochondrial health"
+    ]
+  },
+  {
+    "community_id": "L1_C17",
+    "level": "L1",
+    "raw_cid": 17,
+    "size": 9,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 13,
+    "top_entities": [
+      "PPARGC1A",
+      "HTRA2",
+      "negative regulation of mitochondrial fission",
+      "positive regulation of mitochondrion organization",
+      "response to dietary excess",
+      "C11orf65",
+      "SLC25A25",
+      "MGARP",
+      "PCSK1N"
+    ],
+    "title": "Mitochondrial Dynamics and Dietary Response",
+    "axis": "general_neurobiology",
+    "summary": "This community highlights the critical role of mitochondrial dynamics in cellular health, particularly through the regulation of mitochondrial fission and organization. Key hub genes such as PPARGC1A and HTRA2 are implicated in these processes, linking dietary excess responses to mitochondrial function, which may have implications for neurodegenerative diseases like Alzheimer's and Parkinson's.",
+    "causal_chains": [
+      "SLC25A25 -> response to dietary excess -> PPARGC1A",
+      "PPARGC1A -> positive regulation of mitochondrion organization -> HTRA2",
+      "C11orf65 -> negative regulation of mitochondrial fission -> PPARGC1A"
+    ]
+  },
+  {
+    "community_id": "L1_C19",
+    "level": "L1",
+    "raw_cid": 19,
+    "size": 8,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 14,
+    "top_entities": [
+      "APEX1",
+      "KDM1A",
+      "WWOX",
+      "cellular response to cAMP",
+      "MIR125B2",
+      "oxidoreductase activity",
+      "POLR2A",
+      "RAP1A"
+    ],
+    "title": "cAMP Response and Oxidoreductase Activity",
+    "axis": "general_neurobiology",
+    "summary": "The community highlights the interplay between APEX1, KDM1A, and MIR125B2 in regulating cellular responses to cAMP, which may influence neurobiological processes relevant to neurodegenerative diseases. Additionally, the oxidoreductase activity associated with APEX1 and WWOX suggests potential pathways for therapeutic intervention in Alzheimer's disease and related disorders.",
+    "causal_chains": [
+      "APEX1 -> cellular response to cAMP -> KDM1A",
+      "MIR125B2 -> APEX1 -> oxidoreductase activity",
+      "RAP1A -> cellular response to cAMP -> KDM1A"
+    ]
+  },
+  {
+    "community_id": "L1_C18",
+    "level": "L1",
+    "raw_cid": 18,
+    "size": 8,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 12,
+    "top_entities": [
+      "PARP1",
+      "regulation of hippocampal neuron apoptotic process",
+      "regulation of oxidative stress-induced neuron intrinsic apoptotic signaling pathway",
+      "regulation of neuron apoptotic process",
+      "negative regulation of hippocampal neuron apoptotic process",
+      "positive regulation of hippocampal neuron apoptotic process",
+      "negative regulation of oxidative stress-induced neuron intrinsic apoptotic signaling pathway",
+      "regulation of oxidative stress-induced intrinsic apoptotic signaling pathway"
+    ],
+    "title": "PARP1 and Neuronal Apoptosis Regulation",
+    "axis": "neuroimmune_inflammation",
+    "summary": "PARP1 plays a crucial role in regulating neuronal apoptosis, particularly in the hippocampus, by modulating oxidative stress-induced pathways. The balance between positive and negative regulation of these apoptotic processes is vital for neuronal survival and may have implications for neurodegenerative diseases such as Alzheimer's and Parkinson's. Understanding these mechanisms could inform therapeutic strategies targeting neuronal resilience.",
+    "causal_chains": [
+      "PARP1 -> regulation of oxidative stress-induced neuron intrinsic apoptotic signaling pathway -> regulation of neuron apoptotic process",
+      "regulation of neuron apoptotic process -> regulation of hippocampal neuron apoptotic process -> positive regulation of hippocampal neuron apoptotic process",
+      "regulation of oxidative stress-induced neuron intrinsic apoptotic signaling pathway -> negative regulation of oxidative stress-induced neuron intrinsic apoptotic signaling pathway -> regulation of hippocampal neuron apoptotic process"
+    ]
+  },
+  {
+    "community_id": "L1_C20",
+    "level": "L1",
+    "raw_cid": 20,
+    "size": 7,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 11,
+    "top_entities": [
+      "hypersomnia (disease)",
+      "REM sleep behavior disorder",
+      "sleep-wake disorder",
+      "idiopathic hypersomnia",
+      "bruxism (disease)",
+      "rapid eye movement sleep disorder",
+      "Episodic hypersomnia"
+    ],
+    "title": "Sleep-Wake Disorders and Hypersomnia Connections",
+    "axis": "clinical_phenotype",
+    "summary": "The community highlights the interconnections between various sleep-wake disorders, particularly focusing on hypersomnia and its subtypes. Key entities such as REM sleep behavior disorder and idiopathic hypersomnia illustrate the complex relationships that may influence clinical presentations and diagnosis of sleep-related conditions.",
+    "causal_chains": [
+      "sleep-wake disorder -> REM sleep behavior disorder -> rapid eye movement sleep disorder",
+      "REM sleep behavior disorder -> sleep-wake disorder -> bruxism",
+      "hypersomnia -> idiopathic hypersomnia -> Episodic hypersomnia"
+    ]
+  },
+  {
+    "community_id": "L1_C22",
+    "level": "L1",
+    "raw_cid": 22,
+    "size": 6,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 12,
+    "top_entities": [
+      "SIGMAR1",
+      "amnestic disorder",
+      "dissociative amnesia",
+      "GNAI1",
+      "GNAI3",
+      "transient global amnesia (disease)"
+    ],
+    "title": "Amnestic Disorders and Key Genetic Factors",
+    "axis": "clinical_phenotype",
+    "summary": "Amnestic disorders, including dissociative amnesia and transient global amnesia, are linked to key genetic factors such as GNAI1 and GNAI3, as well as SIGMAR1. Understanding these relationships may enhance diagnostic accuracy and therapeutic strategies for cognitive impairments associated with these conditions.",
+    "causal_chains": [
+      "GNAI3 -> amnestic disorder -> SIGMAR1",
+      "GNAI1 -> dissociative amnesia -> SIGMAR1",
+      "transient global amnesia -> amnestic disorder -> GNAI1"
+    ]
+  },
+  {
+    "community_id": "L1_C23",
+    "level": "L1",
+    "raw_cid": 23,
+    "size": 6,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 10,
+    "top_entities": [
+      "Impaired executive functioning",
+      "Impaired ability to organize",
+      "Impaired ability to plan",
+      "Impaired ability to shift attention",
+      "Impaired self monitoring",
+      "Impaired task monitoring"
+    ],
+    "title": "Executive Functioning Impairments in Cognitive Disorders",
+    "axis": "clinical_phenotype",
+    "summary": "Impaired executive functioning is a central phenotype characterized by deficits in planning, organizing, attention shifting, self-monitoring, and task monitoring. These impairments are interrelated and may serve as critical indicators for diagnosing cognitive disorders such as Alzheimer's Disease (AD) and Mild Cognitive Impairment (MCI). Understanding these phenotypes can aid in developing targeted interventions for affected individuals.",
+    "causal_chains": [
+      "Impaired executive functioning -> Impaired ability to plan -> Impaired executive functioning",
+      "Impaired executive functioning -> Impaired ability to organize -> Impaired executive functioning",
+      "Impaired executive functioning -> Impaired ability to shift attention -> Impaired executive functioning"
+    ]
+  },
+  {
+    "community_id": "L1_C21",
+    "level": "L1",
+    "raw_cid": 21,
+    "size": 6,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 10,
+    "top_entities": [
+      "detection of peptidoglycan",
+      "detection of lipoteichoic acid",
+      "detection of molecule of bacterial origin",
+      "detection of muramyl dipeptide",
+      "response to lipoteichoic acid",
+      "response to peptidoglycan"
+    ],
+    "title": "Bacterial Detection and Immune Response Mechanisms",
+    "axis": "neuroimmune_inflammation",
+    "summary": "This community focuses on the biological processes involved in the detection of bacterial components, such as lipoteichoic acid and peptidoglycan, and their subsequent immune responses. These mechanisms may play a role in neuroinflammation, which is relevant to the pathophysiology of neurodegenerative diseases like Alzheimer's Disease (AD) and Parkinson's Disease (PD). Understanding these processes could inform therapeutic strategies targeting neuroimmune interactions in these conditions.",
+    "causal_chains": [
+      "detection of molecule of bacterial origin -> detection of lipoteichoic acid -> response to lipoteichoic acid",
+      "detection of peptidoglycan -> detection of muramyl dipeptide -> response to peptidoglycan",
+      "response to lipoteichoic acid -> detection of lipoteichoic acid -> detection of molecule of bacterial origin"
+    ]
+  },
+  {
+    "community_id": "L1_C27",
+    "level": "L1",
+    "raw_cid": 27,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 8,
+    "top_entities": [
+      "homozygous familial hypercholesterolemia",
+      "hypercholesterolemia due to cholesterol 7alpha-hydroxylase deficiency",
+      "Hepatic steatosis",
+      "Arthralgia",
+      "Cholestasis"
+    ],
+    "title": "Cholesterol Metabolism and Associated Phenotypes",
+    "axis": "lipid_apoe",
+    "summary": "The community highlights the interconnections between homozygous familial hypercholesterolemia and its associated phenotypes, including hepatic steatosis, arthralgia, and cholestasis. These relationships underscore the importance of cholesterol metabolism disorders in clinical presentations and potential implications for cardiovascular health.",
+    "causal_chains": [
+      "homozygous familial hypercholesterolemia -> Hepatic steatosis -> arthralgia",
+      "hypercholesterolemia due to cholesterol 7alpha-hydroxylase deficiency -> Hepatic steatosis -> Cholestasis",
+      "Hepatic steatosis -> homozygous familial hypercholesterolemia -> Arthralgia"
+    ]
+  },
+  {
+    "community_id": "L1_C24",
+    "level": "L1",
+    "raw_cid": 24,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 8,
+    "top_entities": [
+      "Dialeptic seizure",
+      "Non-motor seizure",
+      "Generalized non-motor (absence) seizure",
+      "Focal impaired awareness seizure",
+      "Focal non-motor seizure"
+    ],
+    "title": "Seizure Phenotypes and Interconnections",
+    "axis": "clinical_phenotype",
+    "summary": "The community highlights the interrelatedness of various seizure phenotypes, particularly focusing on dialeptic and non-motor seizures. These phenotypes exhibit reciprocal relationships, suggesting a complex network that may influence diagnosis and treatment strategies for seizure disorders.",
+    "causal_chains": [
+      "Dialeptic seizure -> Focal impaired awareness seizure -> Generalized non-motor (absence) seizure",
+      "Non-motor seizure -> Generalized non-motor (absence) seizure -> Focal non-motor seizure",
+      "Generalized non-motor (absence) seizure -> Dialeptic seizure -> Non-motor seizure"
+    ]
+  },
+  {
+    "community_id": "L1_C28",
+    "level": "L1",
+    "raw_cid": 28,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 7,
+    "top_entities": [
+      "import into cell",
+      "ITGA4",
+      "endocytic hemoglobin import into cell",
+      "neurotransmitter uptake",
+      "ubiquitin-dependent endocytosis"
+    ],
+    "title": "Cellular Import Mechanisms in Neurobiology",
+    "axis": "general_neurobiology",
+    "summary": "The community highlights the critical role of cellular import processes, particularly involving ITGA4, in neurotransmitter uptake and hemoglobin endocytosis. These mechanisms are essential for maintaining cellular homeostasis and may influence neurodegenerative conditions such as Alzheimer's Disease (AD) and Parkinson's Disease (PD) through disrupted cellular functions.",
+    "causal_chains": [
+      "ITGA4 -> import into cell -> neurotransmitter uptake",
+      "import into cell -> endocytic hemoglobin import into cell -> import into cell",
+      "import into cell -> ubiquitin-dependent endocytosis -> neurotransmitter uptake"
+    ]
+  },
+  {
+    "community_id": "L1_C25",
+    "level": "L1",
+    "raw_cid": 25,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 7,
+    "top_entities": [
+      "X-linked intellectual disability-seizures-psoriasis syndrome",
+      "familial isolated hypoparathyroidism due to agenesis of parathyroid gland",
+      "X-linked inheritance",
+      "Hypocalcemia",
+      "X-linked syndromic intellectual disability"
+    ],
+    "title": "X-linked Disorders and Hypocalcemia Connections",
+    "axis": "clinical_phenotype",
+    "summary": "This community highlights the interconnections between X-linked intellectual disabilities and hypocalcemia, particularly through familial isolated hypoparathyroidism. The relationships emphasize the importance of X-linked inheritance patterns in understanding these syndromes and their clinical implications.",
+    "causal_chains": [
+      "X-linked intellectual disability-seizures-psoriasis syndrome -> X-linked inheritance -> familial isolated hypoparathyroidism due to agenesis of parathyroid gland",
+      "familial isolated hypoparathyroidism due to agenesis of parathyroid gland -> Hypocalcemia -> familial isolated hypoparathyroidism due to agenesis of parathyroid gland",
+      "X-linked inheritance -> familial isolated hypoparathyroidism due to agenesis of parathyroid gland -> X-linked intellectual disability-seizures-psoriasis syndrome"
+    ]
+  },
+  {
+    "community_id": "L1_C26",
+    "level": "L1",
+    "raw_cid": 26,
+    "size": 5,
+    "causal_edge_count": 0,
+    "primekg_edge_count": 8,
+    "top_entities": [
+      "negative regulation of norepinephrine uptake",
+      "regulation of norepinephrine uptake",
+      "inhibition of norepinephrine uptake",
+      "negative regulation of transport",
+      "positive regulation of norepinephrine uptake"
+    ],
+    "title": "Norepinephrine Uptake Regulation Mechanisms",
+    "axis": "neuroimmune_inflammation",
+    "summary": "The community focuses on the regulation of norepinephrine uptake, highlighting its complex interplay through negative and positive regulatory processes. These mechanisms may influence neuroimmune responses and are relevant for understanding neurodegenerative conditions such as Alzheimer's Disease (AD) and Parkinson's Disease (PD). The hub entities suggest a potential target for therapeutic interventions aimed at modulating norepinephrine levels in the brain.",
+    "causal_chains": [
+      "negative regulation of norepinephrine uptake -> regulation of norepinephrine uptake -> positive regulation of norepinephrine uptake",
+      "negative regulation of transport -> negative regulation of norepinephrine uptake -> inhibition of norepinephrine uptake",
+      "regulation of norepinephrine uptake -> negative regulation of norepinephrine uptake -> inhibition of norepinephrine uptake"
+    ]
+  }
+]

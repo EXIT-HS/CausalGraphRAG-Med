@@ -1,0 +1,295 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[UTF8, scheme=plain, heading=false]{ctex}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\renewcommand{\contentsname}{目录}
+\sloppy
+
+\graphicspath{{../latex/figures/}}
+
+\title{\textbf{《知识图谱与认知智能》（2026秋）大作业附件}\\[6pt]
+\Large CausalGraphRAG-Med 全流程实验记录、原始数据清洗、统计检验与个案审计报告}
+\author{第一组（闭命题：PrimeKG 与 DemRKG-model 深度改造）}
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{项目概述与可复现软硬件环境}
+本附件依据《KG2026B-大作业项目任务书》第三项要求，完整记录 \textbf{CausalGraphRAG-Med} 从语料库抓取、多模态队列零拷贝对齐、因果图谱与 Leiden GraphRAG 构建、LangGraph 四节点智能体推理、文本属性 Graph-LLM 预训练与双路径融合、10{,}000 次患者聚簇配对统计检验到典型病例因果推理链存档的全流程原始记录。
+
+\begin{table}[h]
+\centering
+\caption{软硬件运行环境与版本锁定记录}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+\textbf{配置项} & \textbf{实测规格} \\
+\midrule
+操作系统 & Windows 11 x64 (PowerShell 5.1) \\
+本地计算 GPU & NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM, CUDA 11.8) \\
+Python 与深度学习框架 & Python 3.13.2, PyTorch 2.7.0+cu118, PyTorch Geometric 2.8.1 \\
+图谱与智能体依赖 & NetworkX, igraph, leidenalg, LangGraph, OpenAI Python SDK 2.41.0 \\
+神经影像解析 & NiBabel 5.5.0（零拷贝读取 153 GB 原始 \texttt{.nii} 数据） \\
+推理大模型矩阵 & \texttt{gpt-4o-mini}, \texttt{gpt-4.1-mini} (主), \texttt{gpt-4o} (Val 缩放档), \texttt{text-embedding-3-small} \\
+全栈工程与实验存档 & 12 核心流水线脚本 + 9 核心模块 + 单测（\textbf{5{,}393 行核心代码}），240 轮五随机种子评估，\textbf{556 份 CSV}（共 597 份存档） \\
+项目总 API 支出 & \textbf{\$10.8784 USD}（累计 12{,}316 次调用、16{,}282{,}520 Tokens，预算上限 \$25.00） \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{多模态临床队列数据对齐、分层划分与零泄露审计}
+\subsection{四个跨疾病队列原始样本与类别分布}
+本项目复用并与任务 4 基准框架（\texttt{DemRKG-model}）100\% 对齐四个公开多模态队列：PPMI（帕金森病 4 分类：Control / Prodromal / SWEDD / PD）以及 AIBL、ADNI、NACC（阿尔茨海默病谱系 3 分类：NC / MCI / AD）。通过 \texttt{scripts/02\_cache\_multimodal\_features.py} 零拷贝读取 \texttt{data/raw}（通过环境变量 \texttt{CLINICALKG\_PROJECT\_ROOT} 指向）（含目录联接指向本地 153 GB 三维磁共振 \texttt{.nii} 数据目录），生成标准缓存 \texttt{data/processed/cohort\_cache/*\_multimodal.npz}。详细分布见表~\ref{tab:app_cohorts}。
+
+\begin{table}[h]
+\centering
+\caption{四个队列样本规模、独立患者数、特征维度与验证集类别分布明细}
+\label{tab:app_cohorts}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{队列} & \textbf{总样本 (独立患者)} & \textbf{Tr / Va / Te} & \textbf{特征 (EHR/MRI/Bio)} & \textbf{全量类别分布} & \textbf{验证集类别分布} \\
+\midrule
+PPMI & 404 (198) & 258 / 65 / 81 & 4 / 64 / 37 & \{0:120, 1:132, 2:72, 3:80\} & \{0:19, 1:21, 2:12, 3:13\} \\
+AIBL & 516 (516) & 329 / 83 / 104 & 2 / 64 / 5 & \{0:358, 1:86, 2:72\} & \{0:58, 1:14, 2:11\} \\
+ADNI & 837 (837) & 535 / 134 / 168 & 14 / 64 / 39 & \{0:211, 1:475, 2:151\} & \{0:34, 1:76, 2:24\} \\
+NACC & 3{,}708 (3{,}708) & 2{,}372 / 594 / 742 & 53 / 64 / 43 & \{0:2116, 1:879, 2:713\} & \{0:339, 1:141, 2:114\} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{防数据泄露与对齐自动化单元测试}
+\begin{enumerate}
+    \item \textbf{验证集精确对齐校验}：将四队列缓存的 \texttt{val\_record\_id} 与真实标签 $y_{\text{true}}$ 与任务 4 历史基线输出（\texttt{PrimeKG}、\texttt{DementiaHKG}）逐行核对，4 队列 876 例验证样本匹配率均为 \textbf{100.0\%}。
+    \item \textbf{零标签泄露校验}：运行 \texttt{tests/test\_pipeline\_integrity.py} 确认：（a）输入给 LangGraph 智能体的 \texttt{*\_clinical\_records.json} 中完全剥离所有诊断/标签字段（\texttt{label}, \texttt{DX}, \texttt{diagnosis}, \texttt{COHORT} 等）；（b）所有 \texttt{StandardScaler} 与 \texttt{PCA} 变换均在每个随机种子内严格仅基于 \texttt{train\_idx} 拟合；（c）全部 5 组消融变体前向传播与图索引完整性测试全部通过（\texttt{[ALL 3 INTEGRITY TESTS PASSED]}）。
+\end{enumerate}
+
+\section{外部文献语料抓取、因果抽取与 CausalMedKG 构建}
+\subsection{EuropePMC 高被引神经免疫/血管/代谢文献语料库}
+为弥补 PrimeKG 静态子图缺乏有向因果机制边的不足，脚本 \texttt{scripts/01\_fetch\_corpora.py} 通过 EuropePMC REST API 按被引频次降序抓取 4 组机制检索式的 237 篇核心文献（发表年份 1986--2024，中位被引 \textbf{303 次}）：
+\begin{itemize}
+    \item \textbf{血管血压--AD（60 篇）}：聚焦高血压、动脉僵硬、血脑屏障破坏与微血管脑病；
+    \item \textbf{糖代谢/糖尿病--AD（58 篇）}：聚焦脑胰岛素抵抗、2 型糖尿病、晚期糖基化终末产物（AGEs）；
+    \item \textbf{血脂/APOE--神经免疫--AD（60 篇）}：聚焦 APOE $\varepsilon4$、脂质代谢紊乱、TREM2 与小胶质细胞炎症；
+    \item \textbf{神经免疫--PD/SWEDD（59 篇）}：聚焦 $\alpha$-突触核蛋白、LRRK2、多巴胺能神经炎症与 SWEDD 鉴别机制。
+\end{itemize}
+
+\subsection{有向因果三元组抽取与图谱合并统计}
+脚本 \texttt{scripts/03\_extract\_pubmed\_causal\_kg.py} 调用 \texttt{gpt-4o-mini}（总花费 \$0.0909，0 解析错误）从 237 篇摘要中抽取 \textbf{986 条}带方向符号与机制说明的原始因果三元组。脚本 \texttt{scripts/04\_build\_causal\_graphrag\_index.py} 将其标准化去重（保留 870 条去重边）后，与四队列 12 列 PrimeKG 子图（102{,}210 原始行去重为 57{,}504 条边）及 13 条专家审核的排除性/核心级联边合并，构成统一图谱 \textbf{CausalMedKG}：
+\begin{itemize}
+    \item \textbf{总规模}：8{,}774 个实体节点，58{,}387 条带方向符号边（正向促病/关联边 58{,}264 条，排除/抑制边 123 条）；
+    \item \textbf{Leiden 两级社区划分}：L0 宏观社区 167 个（模块度 $Q=0.3806$），L1 精细社区 171 个（模块度 $Q=0.4837$）；
+    \item \textbf{全局 GraphRAG 社区报告}：为 Top-40 核心社区生成结构化机制摘要并编码为 \texttt{[40, 1536]} 语义矩阵，代表社区包括 \texttt{L0\_C2}（\emph{Hypertension and Neuroinflammation in AD}, 447 节点）、\texttt{L0\_C1}（\emph{Cognitive Impairment in PD}, 2{,}818 节点）、\texttt{L0\_C0}（\emph{APOE and LRRK2 in Neurodegeneration}, 5{,}012 节点）、\texttt{L0\_C10}（\emph{SGLT2 Inhibitors and Neuroinflammation}）。
+\end{itemize}
+
+\section{零样本 LLM 缩放律与 ROC/混淆矩阵详录}
+\subsection{纯零样本因果智能体跨模型缩放实验}
+表~\ref{tab:app_zs} 记录了完全不使用 3D-MRI 影像与任何有监督训练、仅依靠 LangGraph 因果智能体输出零样本概率在三档 LLM 上的验证集表现及反思闭环触发率。随着推理底座由 \texttt{gpt-4o-mini} 升级至 \texttt{gpt-4.1-mini} 再到 \texttt{gpt-4o}，各队列呈现清晰的零样本缩放跃升（如 AIBL 零样本 AUC 达 \textbf{0.9454}、F1 达 \textbf{0.7797}；ADNI 零样本 F1 由 0.6471 跃升至 \textbf{0.7815}）。
+
+\begin{table}[h]
+\centering
+\caption{纯零样本 LangGraph 因果智能体三档 LLM 缩放表现与反思闭环触发统计}
+\label{tab:app_zs}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{队列} & \textbf{推理模型} & \textbf{Zero-Shot Acc} & \textbf{Zero-Shot F1} & \textbf{Zero-Shot AUC} & \textbf{反思闭环触发率} \\
+\midrule
+\multirow{3}{*}{PPMI}
+ & \texttt{gpt-4o-mini} & 0.6000 & 0.4701 & 0.7450 & 0 / 404 (0.0\%) \\
+ & \texttt{gpt-4.1-mini} & 0.6000 & 0.4593 & 0.7441 & 14 / 404 (3.5\%) \\
+ & \texttt{gpt-4o} (Val) & \textbf{0.6154} & \textbf{0.4814} & \textbf{0.7713} & 0 / 65 (0.0\%) \\
+\midrule
+\multirow{3}{*}{AIBL}
+ & \texttt{gpt-4o-mini} & 0.8193 & 0.7083 & 0.8944 & 0 / 516 (0.0\%) \\
+ & \texttt{gpt-4.1-mini} & 0.8193 & 0.7491 & 0.9358 & 1 / 516 (0.2\%) \\
+ & \texttt{gpt-4o} (Val) & \textbf{0.8313} & \textbf{0.7797} & \textbf{0.9454} & 0 / 83 (0.0\%) \\
+\midrule
+\multirow{3}{*}{ADNI}
+ & \texttt{gpt-4o-mini} & 0.6343 & 0.6471 & 0.8942 & 0 / 837 (0.0\%) \\
+ & \texttt{gpt-4.1-mini} & \textbf{0.7836} & 0.7747 & 0.9018 & 65 / 837 (7.8\%) \\
+ & \texttt{gpt-4o} (Val) & \textbf{0.7836} & \textbf{0.7815} & \textbf{0.9101} & 0 / 134 (0.0\%) \\
+\midrule
+\multirow{3}{*}{NACC}
+ & \texttt{gpt-4o-mini} & 0.6397 & 0.5080 & 0.7804 & 0 / 3708 (0.0\%) \\
+ & \texttt{gpt-4.1-mini} & 0.7323 & \textbf{0.6746} & \textbf{0.8685} & 49 / 3708 (1.3\%) \\
+ & \texttt{gpt-4o} (Val) & \textbf{0.7424} & 0.6728 & 0.8555 & 8 / 594 (1.3\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{四队列多类别 ROC 曲线与归一化混淆矩阵}
+图~\ref{fig:app_roc} 展示了主模型 \texttt{CausalGraphRAG-Med (gpt-4.1-mini)} 在全部四个队列上的宏平均与各类别 One-vs-Rest ROC 曲线以及归一化混淆矩阵。可见 PPMI 队列上原先极易被错判为 PD 的 SWEDD 类别获得了极高的识别区分度，AIBL 与 ADNI 在全部三类别上均保持高 AUC（0.94--0.96）。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{fig7_roc_and_confusion.pdf}
+\caption{四个队列的 OvR ROC 曲线（上）与归一化混淆矩阵（下）。}
+\label{fig:app_roc}
+\end{figure}
+
+\section{完整万次配对统计检验明细表（Macro-F1 与 Macro-AUC）}
+表~\ref{tab:app_stats_full} 完整列出了主模型 \texttt{CausalGraphRAG-Med (gpt-4.1-mini)} 相对全部 5 组对照基线（\texttt{DemRKGL}、\texttt{PrimeKGL}、\texttt{No-KG}、\texttt{R-GCN}、\texttt{Graph-LLM Only}）在四个队列上的 10{,}000 次患者聚簇配对 Bootstrap 95\% 置信区间、双侧置换 $p$ 值及 Holm-Bonferroni 校正 $p_{\text{Holm}}$ 值（原始 CSV 存档见 \texttt{results/final/final\_paired\_stats\_10k.csv}）。
+
+\begin{longtable}{llcccccc}
+\caption{10{,}000 次患者聚簇配对统计检验全量明细表（Macro-F1 \& Macro-AUC）}\label{tab:app_stats_full}\\
+\toprule
+\textbf{队列} & \textbf{对比基线} & \textbf{指标} & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p$ 值} & \textbf{$p_{\text{Holm}}$} & \textbf{显著} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{队列} & \textbf{对比基线} & \textbf{指标} & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p$ 值} & \textbf{$p_{\text{Holm}}$} & \textbf{显著} \\
+\midrule
+\endhead
+PPMI & DemRKGL & F1 & $+0.2570$ & $[+0.1612, +0.3428]$ & $0.0004$ & $0.0020$ & \textbf{Holm*} \\
+PPMI & DemRKGL & AUC & $+0.0732$ & $[+0.0232, +0.1236]$ & $0.0240$ & $0.0240$ & \textbf{Holm*} \\
+PPMI & PrimeKGL & F1 & $+0.2672$ & $[+0.1774, +0.3490]$ & $0.0003$ & $0.0015$ & \textbf{Holm*} \\
+PPMI & PrimeKGL & AUC & $+0.0793$ & $[+0.0262, +0.1332]$ & $0.0143$ & $0.0143$ & \textbf{Holm*} \\
+PPMI & No-KG & F1 & $+0.2195$ & $[+0.1025, +0.3318]$ & $0.0039$ & $0.0195$ & \textbf{Holm*} \\
+PPMI & No-KG & AUC & $+0.0790$ & $[+0.0421, +0.1180]$ & $0.0047$ & $0.0195$ & \textbf{Holm*} \\
+PPMI & R-GCN & F1 & $+0.1851$ & $[+0.0783, +0.2868]$ & $0.0063$ & $0.0315$ & \textbf{Holm*} \\
+PPMI & R-GCN & AUC & $+0.0720$ & $[+0.0339, +0.1046]$ & $0.0077$ & $0.0315$ & \textbf{Holm*} \\
+PPMI & Graph-LLM Only & F1 & $+0.0534$ & $[-0.0188, +0.1401]$ & $0.1920$ & $0.9599$ & -- \\
+PPMI & Graph-LLM Only & AUC & $-0.0069$ & $[-0.0362, +0.0225]$ & $0.5777$ & $0.9599$ & -- \\
+\midrule
+AIBL & DemRKGL & F1 & $+0.0917$ & $[-0.0168, +0.1995]$ & $0.1303$ & $0.5211$ & -- \\
+AIBL & DemRKGL & AUC & $+0.0755$ & $[+0.0221, +0.1377]$ & $0.0152$ & $0.0760$ & \textbf{$p<0.05$} \\
+AIBL & PrimeKGL & F1 & $+0.0811$ & $[-0.0205, +0.1848]$ & $0.1532$ & $0.6103$ & -- \\
+AIBL & PrimeKGL & AUC & $+0.0757$ & $[+0.0212, +0.1397]$ & $0.0162$ & $0.0810$ & \textbf{$p<0.05$} \\
+AIBL & No-KG & F1 & $+0.0323$ & $[-0.0500, +0.1214]$ & $0.4813$ & $1.0000$ & -- \\
+AIBL & No-KG & AUC & $+0.0008$ & $[-0.0249, +0.0240]$ & $0.9739$ & $1.0000$ & -- \\
+AIBL & R-GCN & F1 & $+0.0250$ & $[-0.0618, +0.1102]$ & $0.5718$ & $1.0000$ & -- \\
+AIBL & R-GCN & AUC & $+0.0033$ & $[-0.0259, +0.0304]$ & $0.8473$ & $1.0000$ & -- \\
+AIBL & Graph-LLM Only & F1 & $+0.0638$ & $[+0.0131, +0.1254]$ & $0.0574$ & $0.2870$ & 边缘显著 \\
+AIBL & Graph-LLM Only & AUC & $+0.0054$ & $[-0.0193, +0.0302]$ & $0.6737$ & $0.6737$ & -- \\
+\midrule
+ADNI & DemRKGL & F1 & $+0.0230$ & $[-0.0213, +0.0693]$ & $0.3300$ & $1.0000$ & -- \\
+ADNI & DemRKGL & AUC & $+0.0111$ & $[-0.0065, +0.0290]$ & $0.4148$ & $1.0000$ & -- \\
+ADNI & PrimeKGL & F1 & $+0.0290$ & $[-0.0125, +0.0731]$ & $0.1927$ & $0.7707$ & -- \\
+ADNI & PrimeKGL & AUC & $+0.0127$ & $[-0.0046, +0.0305]$ & $0.3312$ & $0.9209$ & -- \\
+ADNI & No-KG & F1 & $+0.0370$ & $[-0.0123, +0.0877]$ & $0.1445$ & $0.4335$ & -- \\
+ADNI & No-KG & AUC & $+0.0175$ & $[-0.0003, +0.0374]$ & $0.0808$ & $0.3945$ & 边缘显著 \\
+ADNI & R-GCN & F1 & $+0.0225$ & $[-0.0286, +0.0746]$ & $0.3894$ & $1.0000$ & -- \\
+ADNI & R-GCN & AUC & $+0.0170$ & $[-0.0009, +0.0362]$ & $0.1031$ & $0.5154$ & -- \\
+ADNI & Graph-LLM Only & F1 & $-0.0252$ & $[-0.0616, +0.0112]$ & $0.1854$ & $0.7099$ & -- \\
+ADNI & Graph-LLM Only & AUC & $-0.0014$ & $[-0.0089, +0.0061]$ & $0.6988$ & $1.0000$ & -- \\
+\midrule
+NACC & DemRKGL & F1 & $+0.0122$ & $[-0.0120, +0.0370]$ & $0.3380$ & $1.0000$ & -- \\
+NACC & DemRKGL & AUC & $-0.0027$ & $[-0.0125, +0.0069]$ & $0.5754$ & $1.0000$ & -- \\
+NACC & PrimeKGL & F1 & $+0.0111$ & $[-0.0133, +0.0361]$ & $0.3878$ & $1.0000$ & -- \\
+NACC & PrimeKGL & AUC & $-0.0023$ & $[-0.0119, +0.0074]$ & $0.6445$ & $1.0000$ & -- \\
+NACC & No-KG & F1 & $+0.0187$ & $[-0.0054, +0.0427]$ & $0.1309$ & $0.3927$ & -- \\
+NACC & No-KG & AUC & $+0.0128$ & $[+0.0023, +0.0231]$ & $0.0214$ & $0.1070$ & \textbf{$p<0.05$} \\
+NACC & R-GCN & F1 & $+0.0306$ & $[+0.0054, +0.0557]$ & $0.0188$ & $0.0752$ & \textbf{$p<0.05$} \\
+NACC & R-GCN & AUC & $+0.0094$ & $[-0.0008, +0.0196]$ & $0.0746$ & $0.2238$ & 边缘显著 \\
+NACC & Graph-LLM Only & F1 & $+0.0023$ & $[-0.0196, +0.0245]$ & $0.8283$ & $1.0000$ & -- \\
+NACC & Graph-LLM Only & AUC & $-0.0097$ & $[-0.0162, -0.0034]$ & $0.0032$ & $0.0160$ & \textbf{Holm*} \\
+\bottomrule
+\end{longtable}
+
+\section{新版任务书三大重点关注事项专项量化审计}
+为严格回应新版任务书新增的三项重点关注事项（\emph{提升知识库表现力与降低冗余、采用柔性嵌入保持知识-数据一致性避免一刀切、充分考虑 MRI-Clinic 组合数据分布特点}），我们执行了零额外 API 成本的专项定量审计脚本 \texttt{scripts/10\_audit\_taskspec\_highlights.py}，综合结果见图~\ref{fig:app_pillars}、表~\ref{tab:app_p1} 与表~\ref{tab:app_p23}。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.99\textwidth]{fig8_taskspec_three_pillars.pdf}
+\caption{新版任务书三大方法论支柱专项定量审计：（a）CausalMedKG 知识表现力增强与多级冗余压缩；（b）冲突感知柔性嵌入下的低/高冲突知识-数据一致性与门控衰减率；（c）四队列 MRI-Clinic 维度偏斜与自适应模态可靠性门控权重分布。}
+\label{fig:app_pillars}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{支柱一：知识库表现力提升与多层级冗余压缩量化对比}
+\label{tab:app_p1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{评估维度} & \textbf{PrimeKGL（全量）} & \textbf{DemRKGL（剪枝）} & \textbf{CausalMedKG（本文）} & \textbf{压缩 / 增强幅度} \\
+\midrule
+图谱节点 / 边规模 & 129{,}375 / 8{,}100{,}498 & 约 8k / 102{,}210（原始行） & \textbf{8{,}774 / 58{,}387} & 节点 -93.2\%，边 -99.3\%（子图去重 -43.7\%） \\
+KG 编码器参数量 & 16.55M & 0.54M（无文本语义） & \textbf{0.60M}（总模型 1.28M） & KG 参数较 PrimeKGL 压缩 \textbf{-96.4\%}（13.4$\times$） \\
+实体医学文本语义覆盖率 & 0\% & 0\% & \textbf{100.0\%}（1536D 文本属性） & 零样本长尾概念泛化能力显著增强 \\
+有向因果与排除性约束边 & 0 条 & 0 条 & \textbf{883 条}（含 123 条 $-1$ 排除边） & 显式打通血压-血糖-血脂-神经免疫级联 \\
+宏观全局社区抽象能力 & 无 & 无 & \textbf{40 份 Leiden 全局报告} & 节点-全局机制压缩比 \textbf{219.3:1} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{支柱二与支柱三：四队列 MRI-Clinic 分布特点、模态可靠性门控与柔性知识-数据一致性审计}
+\label{tab:app_p23}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{队列} & \textbf{MRI:Clin 维度比} & \textbf{临床缺失率} & \textbf{最大/最小类比 (熵)} & \textbf{随访聚簇比} & \textbf{MRI+Clin / 纯临床权重} & \textbf{低/高冲突余弦一致} & \textbf{高冲突门控衰减} & \textbf{5种子 $r(g,c)$} \\
+\midrule
+PPMI & 1.56:1 (64:41) & 4.59\% & 1.83:1 (0.977) & \textbf{2.04$\times$} & 99.0\% / 1.0\% & 0.496 / \textbf{0.323} & \textbf{-25.5\%} & $-0.9992$ \\
+AIBL & \textbf{9.14:1} (64:7) & 0.00\% & \textbf{4.97:1} (0.753) & 1.00$\times$ & 90.5\% / 9.5\% & 0.574 / \textbf{0.485} & \textbf{-29.3\%} & $-0.9979$ \\
+ADNI & 1.21:1 (64:53) & 8.17\% & 3.15:1 (0.890) & 1.00$\times$ & 46.1\% / \textbf{53.9\%} & 0.400 / 0.544 & \textbf{-22.5\%} & $-0.9991$ \\
+NACC & \textbf{0.67:1} (64:96) & \textbf{18.06\%} & 2.97:1 (0.891) & 1.00$\times$ & 89.5\% / 10.5\% & 0.513 / 0.612 & \textbf{-19.0\%} & $-0.9995$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{四例典型患者原始因果推理链完整存档}
+以下四例真实患者推理记录直接导出自 \texttt{results/figures/case\_studies.json}（由 \texttt{scripts/09\_export\_case\_studies.py} 生成）：
+
+\begin{enumerate}
+    \item \textbf{Case 1（NACC-AD，\texttt{AD:554:mri7485.nii}）}：真实=AD，本模型=AD，DemRKGL=AD，冲突度=0.10，未触发反思。六维风险轴：血管=0.80，血糖=0.75，血脂/APOE=0.85，神经免疫=0.90，退行负荷=0.80，排除保护=0.00。核心推理链：\emph{``The patient's APOE e4 allele and metabolic-vascular comorbidities (hypertension, diabetes, dyslipidemia) drive neuroinflammatory processes that exacerbate neurodegenerative pathology. This cascade manifests as mild cognitive impairment progressing toward Alzheimer's disease, supported by cognitive deficits and functional dependence.''}
+    \item \textbf{Case 2（NACC-NC，\texttt{NC:1027}）}：真实=NC，本模型=NC，DemRKGL=NC，冲突度=0.50。正向路径含 \texttt{hypertension $\rightarrow$ blood-brain barrier dysfunction $\rightarrow$ microglial cell activation $\rightarrow$ Alzheimer disease}，排除路径含 \texttt{intact\_cognition\_normal\_mmse\_moca $\rightarrow$ Alzheimer disease / Dementia}（排除保护=0.80）。核心推理链：\emph{``The patient's hypertension contributes to blood-brain barrier dysfunction and microglial activation... However, preserved cognitive function and normal daily functioning strongly exclude active neurodegenerative dementia, indicating isolated vascular risk without current cognitive impairment.''}
+    \item \textbf{Case 3（PPMI-SWEDD 纠错案例，\texttt{SWEDD:62:3304}）}：真实=SWEDD，\textbf{本模型=SWEDD}（DemRKGL 错判为 PD），\textbf{冲突度=0.80，触发 Node 4 自我反思}。正向路径含 \texttt{Resting tremor $\rightarrow$ LRRK2/MAPT $\rightarrow$ Parkinson disease}，排除路径 \texttt{SWEDD\_no\_dopaminergic\_deficit $\rightarrow$ Parkinson disease}（排除保护=0.90）。核心推理链：\emph{``The patient's clinical profile shows tremor-dominant symptoms with low bradykinesia and no dopaminergic deficit, consistent with SWEDD. Despite the presence of neuroimmune-related genetic factors (LRRK2, GBA) linked to Parkinson disease, the exclusionary evidence from SWEDD strongly outweighs neurodegenerative burden. Thus, the data-knowledge conflict remains high, favoring a SWEDD classification over PD.''}
+    \item \textbf{Case 4（AIBL-MCI 纠错案例，\texttt{MCI:69}）}：真实=MCI，\textbf{本模型=MCI}（DemRKGL 错判为 NC），冲突度=0.10。正向路径含 \texttt{Cognitive impairment $\rightarrow$ Memory impairment $\rightarrow$ IL1B $\rightarrow$ Alzheimer disease} 与 \texttt{APP $\rightarrow$ Alzheimer disease}。核心推理链：\emph{``The patient exhibits mild cognitive impairment (CDR=0.5) with memory deficits linked causally to neuroimmune factors such as IL1B and APP, indicating early neurodegenerative processes consistent with Alzheimer's disease pathways.''}
+\end{enumerate}
+
+\section{OpenAI API 成本台账与 Visio 架构图提交清单}
+表~\ref{tab:app_cost} 为项目全周期 12{,}316 次 OpenAI API 调用的精确审计汇总（来源：\texttt{results/efficiency/llm\_audit.jsonl}）。
+
+\begin{table}[h]
+\centering
+\caption{全项目 OpenAI API 调用次数、Token 消耗与费用审计台账（与平台后台实录逐项核验）}
+\label{tab:app_cost}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{模型名称} & \textbf{流水线调用次数} & \textbf{Prompt Tokens} & \textbf{Completion Tokens} & \textbf{Total Tokens} & \textbf{实付费用 (USD)} \\
+\midrule
+\texttt{gpt-4.1-mini}（主推理+反思） & 5{,}594 & 5{,}163{,}687 & 1{,}657{,}167 & 6{,}820{,}854 & \$4.7170 \\
+\texttt{gpt-4o}（Val 缩放档） & 884 & 814{,}139 & 236{,}615 & 1{,}050{,}754 & \$4.4015 \\
+\texttt{gpt-4o-mini}（文献抽取+社区+基线档） & 5{,}742 & 5{,}259{,}322 & 1{,}565{,}483 & 6{,}824{,}805 & \$1.7282 \\
+\texttt{text-embedding-3-small}（全嵌入） & 96 & 1{,}586{,}107 & 0 & 1{,}586{,}107 & \$0.0317 \\
+\midrule
+\textbf{总计} & \textbf{12{,}316} & \textbf{12{,}823{,}255} & \textbf{3{,}459{,}265} & \textbf{16{,}282{,}520} & \textbf{\$10.8784} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{可编辑 Visio 方案图手工绘制与打包说明}：请作者对照 \texttt{report/visio\_specs/VISIO\_DIAGRAM\_BLUEPRINT.md} 手工在 Microsoft Visio 中绘制以下两份可编辑图件：
+\begin{enumerate}
+    \item \texttt{visio\_main\_arch.vsdx}（方案主图）并导出矢量 PDF 至 \texttt{report/latex/figures/visio\_main\_arch.pdf}；
+    \item \texttt{visio\_submodule.vsdx}（方案附图：LangGraph 反思状态机 + 冲突门控图大模型）并导出至 \texttt{report/latex/figures/visio\_submodule.pdf}。
+\end{enumerate}
+重新运行 \texttt{xelatex main.tex} 后，主论文图 1 与图 2 将自动替换为手工绘制的矢量 Visio 架构图；提交邮件（\texttt{zhangweizjut@gmail.com}，主题 \texttt{KG 大作业+姓名}）时请一并附带 \texttt{main.pdf}、本附件 PDF 与两份可编辑 \texttt{.vsdx} 源文件。
+
+\end{document}

@@ -1,0 +1,107 @@
+[
+  {
+    "title": "Case 1 (NACC-AD): Vascular-Metabolic-Neuroimmune Multi-Hop Cascade",
+    "dataset": "NACC",
+    "record_id": "AD:554:mri7485.nii",
+    "y_true": 2,
+    "ours_pred": 2,
+    "demrkg_pred": 2,
+    "conflict_score": 0.1,
+    "reflected": false,
+    "axis_scores": {
+      "vascular_bp_risk": 0.8,
+      "metabolic_glucose_risk": 0.75,
+      "lipid_apoe_risk": 0.85,
+      "neuroimmune_inflammation_risk": 0.9,
+      "neurodegenerative_burden": 0.8,
+      "exclusionary_protective_strength": 0.0
+    },
+    "pos_paths": [
+      "APOE -> neuroinflammatory response -> Alzheimer disease",
+      "APOE -> neuroinflammatory response -> Parkinson disease -> age-matched nonneurologic cases",
+      "APOE -> neuroinflammatory response -> Parkinson disease -> Cognitive impairment"
+    ],
+    "excl_paths": [],
+    "causal_chain_summary": "The patient's APOE e4 allele and metabolic-vascular comorbidities (hypertension, diabetes, dyslipidemia) drive neuroinflammatory processes that exacerbate neurodegenerative pathology. This cascade manifests as mild cognitive impairment progressing toward Alzheimer's disease, supported by cognitive deficits and functional dependence."
+  },
+  {
+    "title": "Case 2 (NACC-NC): High-Conflict Isolated Vascular Risk with Exclusionary Protection",
+    "dataset": "NACC",
+    "record_id": "NC:1027:NACC529273_13122110752323513930000012011718201981200000028.nii",
+    "y_true": 0,
+    "ours_pred": 0,
+    "demrkg_pred": 0,
+    "conflict_score": 0.5,
+    "reflected": false,
+    "axis_scores": {
+      "vascular_bp_risk": 0.7,
+      "metabolic_glucose_risk": 0.0,
+      "lipid_apoe_risk": 0.0,
+      "neuroimmune_inflammation_risk": 0.6,
+      "neurodegenerative_burden": 0.1,
+      "exclusionary_protective_strength": 0.8
+    },
+    "pos_paths": [
+      "hypertension -> blood-brain barrier dysfunction -> microglial cell activation -> Alzheimer disease",
+      "hypertension -> blood-brain barrier dysfunction -> Cognitive impairment",
+      "hypertension -> Alzheimer disease"
+    ],
+    "excl_paths": [
+      "intact_cognition_normal_mmse_moca -> Alzheimer disease",
+      "intact_cognition_normal_mmse_moca -> Dementia"
+    ],
+    "causal_chain_summary": "The patient’s hypertension contributes to blood-brain barrier dysfunction and microglial activation, mechanisms linked to neuroimmune inflammation and Alzheimer’s disease risk. However, preserved cognitive function and normal daily functioning strongly exclude active neurodegenerative dementia, indicating isolated vascular risk without current cognitive impairment."
+  },
+  {
+    "title": "Case 3 (PPMI-SWEDD): Exclusionary Conflict Resolution (Corrected from DemRKGL Misclassification)",
+    "dataset": "PPMI",
+    "record_id": "SWEDD:62:3304",
+    "y_true": 2,
+    "ours_pred": 2,
+    "demrkg_pred": 3,
+    "conflict_score": 0.8,
+    "reflected": true,
+    "axis_scores": {
+      "vascular_bp_risk": 0.0,
+      "metabolic_glucose_risk": 0.0,
+      "lipid_apoe_risk": 0.0,
+      "neuroimmune_inflammation_risk": 0.4,
+      "neurodegenerative_burden": 0.1,
+      "exclusionary_protective_strength": 0.9
+    },
+    "pos_paths": [
+      "Resting tremor -> early-onset parkinsonism-intellectual disability syndrome -> MAPT -> microglial cell activation",
+      "Resting tremor -> early-onset parkinsonism-intellectual disability syndrome -> LRRK2 -> Parkinson disease",
+      "Resting tremor -> ADRB2 -> SNCA -> Parkinson disease"
+    ],
+    "excl_paths": [
+      "SWEDD_no_dopaminergic_deficit -> Parkinson disease"
+    ],
+    "causal_chain_summary": "The patient's clinical profile shows tremor-dominant symptoms with low bradykinesia and no dopaminergic deficit, consistent with SWEDD. Despite the presence of neuroimmune-related genetic factors (LRRK2, GBA) linked to Parkinson disease, the exclusionary evidence from SWEDD strongly outweighs neurodegenerative burden. Thus, the data-knowledge conflict remains high, favoring a SWEDD classification over PD."
+  },
+  {
+    "title": "Case 4 (AIBL-MCI): Feature-Sparse Cohort Disambiguation via GraphRAG Reasoning",
+    "dataset": "AIBL",
+    "record_id": "MCI:69:AIBL_1597_MR_MPRAGE_ADNI_confirmed__br_raw_20141008135326695_24_S232906_I446756.nii",
+    "y_true": 1,
+    "ours_pred": 1,
+    "demrkg_pred": 0,
+    "conflict_score": 0.1,
+    "reflected": false,
+    "axis_scores": {
+      "vascular_bp_risk": 0.0,
+      "metabolic_glucose_risk": 0.0,
+      "lipid_apoe_risk": 0.0,
+      "neuroimmune_inflammation_risk": 0.3,
+      "neurodegenerative_burden": 0.5,
+      "exclusionary_protective_strength": 0.0
+    },
+    "pos_paths": [
+      "Cognitive impairment -> Mental deterioration -> APP -> Alzheimer disease",
+      "Cognitive impairment -> Memory impairment -> IL1B -> Alzheimer disease",
+      "Cognitive impairment -> Alzheimer disease"
+    ],
+    "excl_paths": [],
+    "causal_chain_summary": "The patient exhibits mild cognitive impairment (CDR=0.5) with memory deficits linked causally to neuroimmune factors such as IL1B and APP, indicating early neurodegenerative processes consistent with Alzheimer's disease pathways. Absence of vascular or metabolic risk factors and APOE e4 alleles reduces alternative etiologies, supporting an MCI stage with moderate neurodegenerative burden."
+  }
+]

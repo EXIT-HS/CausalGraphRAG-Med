@@ -120,7 +120,7 @@ def plot_efficiency_bubble_chart(sota_df: pd.DataFrame) -> None:
         "NoKG": "No-KG (0.4M)",
         "PrimeKG": "PrimeKGL (17.2M)",
         "DementiaHKG": "DemRKGL (1.2M)",
-        "RGCN": "R-GCN (1.3M)",
+        "RGCN": "R-GCN (1.6M)",
         "GraphTransformer_TextAttr": "Graph-LLM Only (1.3M)",
         "CausalGraphRAG_gpt-4o-mini": "Ours [GPT-4o-mini ~8B]",
         "CausalGraphRAG_gpt-4_1-mini": "Ours [GPT-4.1-mini ~20B]",

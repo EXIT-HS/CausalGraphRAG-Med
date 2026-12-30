@@ -21,7 +21,7 @@
 
 \title{\textbf{《知识图谱与认知智能》（2026秋）大作业附件}\\[6pt]
 \Large CausalGraphRAG-Med 全流程实验记录、原始数据清洗、统计检验与个案审计报告}
-\author{第一组（闭命题：PrimeKG 与 DemRKG-model 深度改造）}
+\author{黄帅 \quad 第一组（闭命题：PrimeKG 与 DemRKG-model 深度改造）}
 \date{2026年12月}
 
 \begin{document}
@@ -30,7 +30,7 @@
 \newpage
 
 \section{项目概述与可复现软硬件环境}
-本附件依据《KG2026B-大作业项目任务书》第三项要求，完整记录 \textbf{CausalGraphRAG-Med} 从语料库抓取、多模态队列零拷贝对齐、因果图谱与 Leiden GraphRAG 构建、LangGraph 四节点智能体推理、文本属性 Graph-LLM 预训练与双路径融合、10{,}000 次患者聚簇配对统计检验到典型病例因果推理链存档的全流程原始记录。
+本附件记录 \textbf{CausalGraphRAG-Med} 的实验过程与原始审计结果，涵盖语料库抓取、多模态队列零拷贝对齐、因果图谱与 Leiden GraphRAG 构建、LangGraph 四节点智能体推理、文本属性 Graph-LLM 预训练与双路径融合、10{,}000 次患者聚簇配对统计检验以及典型病例因果推理链存档。
 
 \begin{table}[h]
 \centering
@@ -46,7 +46,7 @@ Python 与深度学习框架 & Python 3.13.2, PyTorch 2.7.0+cu118, PyTorch Geome
 图谱与智能体依赖 & NetworkX, igraph, leidenalg, LangGraph, OpenAI Python SDK 2.41.0 \\
 神经影像解析 & NiBabel 5.5.0（零拷贝读取 153 GB 原始 \texttt{.nii} 数据） \\
 推理大模型矩阵 & \texttt{gpt-4o-mini}, \texttt{gpt-4.1-mini} (主), \texttt{gpt-4o} (Val 缩放档), \texttt{text-embedding-3-small} \\
-全栈工程与实验存档 & 12 核心流水线脚本 + 9 核心模块 + 单测（\textbf{5{,}393 行核心代码}），240 轮五随机种子评估，\textbf{556 份 CSV}（共 597 份存档） \\
+实验脚本与结果存档 & 12 核心流水线脚本 + 9 核心模块 + 单测（\textbf{5{,}393 行核心代码}），240 轮五随机种子评估，\textbf{556 份 CSV}（共 597 份存档） \\
 项目总 API 支出 & \textbf{\$10.8784 USD}（累计 12{,}316 次调用、16{,}282{,}520 Tokens，预算上限 \$25.00） \\
 \bottomrule
 \end{tabular}%
@@ -55,7 +55,7 @@ Python 与深度学习框架 & Python 3.13.2, PyTorch 2.7.0+cu118, PyTorch Geome
 
 \section{多模态临床队列数据对齐、分层划分与零泄露审计}
 \subsection{四个跨疾病队列原始样本与类别分布}
-本项目复用并与任务 4 基准框架（\texttt{DemRKG-model}）100\% 对齐四个公开多模态队列：PPMI（帕金森病 4 分类：Control / Prodromal / SWEDD / PD）以及 AIBL、ADNI、NACC（阿尔茨海默病谱系 3 分类：NC / MCI / AD）。通过 \texttt{scripts/02\_cache\_multimodal\_features.py} 零拷贝读取 \texttt{data/raw}（通过环境变量 \texttt{CLINICALKG\_PROJECT\_ROOT} 指向）（含目录联接指向本地 153 GB 三维磁共振 \texttt{.nii} 数据目录），生成标准缓存 \texttt{data/processed/cohort\_cache/*\_multimodal.npz}。详细分布见表~\ref{tab:app_cohorts}。
+本实验采用并与任务 4 基准框架（\texttt{DemRKG-model}）对齐的四个公开多模态队列：PPMI（帕金森病 4 分类：Control / Prodromal / SWEDD / PD）以及 AIBL、ADNI、NACC（阿尔茨海默病谱系 3 分类：NC / MCI / AD）。通过 \texttt{scripts/02\_cache\_multimodal\_features.py} 零拷贝读取 \texttt{data/raw}（通过环境变量 \texttt{CLINICALKG\_PROJECT\_ROOT} 指向）（含目录联接指向本地 153 GB 三维磁共振 \texttt{.nii} 数据目录），生成标准缓存 \texttt{data/processed/cohort\_cache/*\_multimodal.npz}。详细分布见表~\ref{tab:app_cohorts}。
 
 \begin{table}[h]
 \centering
@@ -79,7 +79,7 @@ NACC & 3{,}708 (3{,}708) & 2{,}372 / 594 / 742 & 53 / 64 / 43 & \{0:2116, 1:879,
 \subsection{防数据泄露与对齐自动化单元测试}
 \begin{enumerate}
     \item \textbf{验证集精确对齐校验}：将四队列缓存的 \texttt{val\_record\_id} 与真实标签 $y_{\text{true}}$ 与任务 4 历史基线输出（\texttt{PrimeKG}、\texttt{DementiaHKG}）逐行核对，4 队列 876 例验证样本匹配率均为 \textbf{100.0\%}。
-    \item \textbf{零标签泄露校验}：运行 \texttt{tests/test\_pipeline\_integrity.py} 确认：（a）输入给 LangGraph 智能体的 \texttt{*\_clinical\_records.json} 中完全剥离所有诊断/标签字段（\texttt{label}, \texttt{DX}, \texttt{diagnosis}, \texttt{COHORT} 等）；（b）所有 \texttt{StandardScaler} 与 \texttt{PCA} 变换均在每个随机种子内严格仅基于 \texttt{train\_idx} 拟合；（c）全部 5 组消融变体前向传播与图索引完整性测试全部通过（\texttt{[ALL 3 INTEGRITY TESTS PASSED]}）。
+    \item \textbf{零标签泄露校验}：运行 \texttt{tests/test\_pipeline\_integrity.py} 确认：（a）输入 LangGraph 智能体的 \texttt{*\_clinical\_records.json} 已移除所有诊断与标签字段（\texttt{label}, \texttt{DX}, \texttt{diagnosis}, \texttt{COHORT} 等）；（b）各随机种子内的 \texttt{StandardScaler} 与 \texttt{PCA} 变换均仅基于 \texttt{train\_idx} 拟合；（c）5 组消融变体的前向传播与图索引完整性测试均通过（\texttt{[ALL 3 INTEGRITY TESTS PASSED]}）。
 \end{enumerate}
 
 \section{外部文献语料抓取、因果抽取与 CausalMedKG 构建}
@@ -102,7 +102,7 @@ NACC & 3{,}708 (3{,}708) & 2{,}372 / 594 / 742 & 53 / 64 / 43 & \{0:2116, 1:879,
 
 \section{零样本 LLM 缩放律与 ROC/混淆矩阵详录}
 \subsection{纯零样本因果智能体跨模型缩放实验}
-表~\ref{tab:app_zs} 记录了完全不使用 3D-MRI 影像与任何有监督训练、仅依靠 LangGraph 因果智能体输出零样本概率在三档 LLM 上的验证集表现及反思闭环触发率。随着推理底座由 \texttt{gpt-4o-mini} 升级至 \texttt{gpt-4.1-mini} 再到 \texttt{gpt-4o}，各队列呈现清晰的零样本缩放跃升（如 AIBL 零样本 AUC 达 \textbf{0.9454}、F1 达 \textbf{0.7797}；ADNI 零样本 F1 由 0.6471 跃升至 \textbf{0.7815}）。
+表~\ref{tab:app_zs} 记录了完全不使用 3D-MRI 影像与任何有监督训练、仅依靠 LangGraph 因果智能体输出零样本概率在三档 LLM 上的验证集表现及反思闭环触发率。随着推理模型由 \texttt{gpt-4o-mini} 切换至 \texttt{gpt-4.1-mini} 及 \texttt{gpt-4o}，零样本性能总体呈上升趋势（如 AIBL 零样本 AUC 达 \textbf{0.9454}、F1 达 \textbf{0.7797}；ADNI 零样本 F1 由 0.6471 提升至 \textbf{0.7815}）。
 
 \begin{table}[h]
 \centering
@@ -137,7 +137,7 @@ NACC & 3{,}708 (3{,}708) & 2{,}372 / 594 / 742 & 53 / 64 / 43 & \{0:2116, 1:879,
 \end{table}
 
 \subsection{四队列多类别 ROC 曲线与归一化混淆矩阵}
-图~\ref{fig:app_roc} 展示了主模型 \texttt{CausalGraphRAG-Med (gpt-4.1-mini)} 在全部四个队列上的宏平均与各类别 One-vs-Rest ROC 曲线以及归一化混淆矩阵。可见 PPMI 队列上原先极易被错判为 PD 的 SWEDD 类别获得了极高的识别区分度，AIBL 与 ADNI 在全部三类别上均保持高 AUC（0.94--0.96）。
+图~\ref{fig:app_roc} 展示了主模型 \texttt{CausalGraphRAG-Med (gpt-4.1-mini)} 在全部四个队列上的宏平均与各类别 One-vs-Rest ROC 曲线以及归一化混淆矩阵。在 PPMI 队列上，SWEDD 类别取得了较高区分度；AIBL 与 ADNI 在三分类任务上保持较高 AUC（0.94--0.96）。
 
 \begin{figure}[h]
 \centering
@@ -205,13 +205,13 @@ NACC & Graph-LLM Only & AUC & $-0.0097$ & $[-0.0162, -0.0034]$ & $0.0032$ & $0.0
 \bottomrule
 \end{longtable}
 
-\section{新版任务书三大重点关注事项专项量化审计}
-为严格回应新版任务书新增的三项重点关注事项（\emph{提升知识库表现力与降低冗余、采用柔性嵌入保持知识-数据一致性避免一刀切、充分考虑 MRI-Clinic 组合数据分布特点}），我们执行了零额外 API 成本的专项定量审计脚本 \texttt{scripts/10\_audit\_taskspec\_highlights.py}，综合结果见图~\ref{fig:app_pillars}、表~\ref{tab:app_p1} 与表~\ref{tab:app_p23}。
+\section{三大核心方法论重点专项量化审计}
+针对知识库表现力与冗余压缩、柔性嵌入下的知识-数据一致性以及 MRI-Clinic 组合数据分布适配三个方面，我们运行专项定量审计脚本 \texttt{scripts/10\_audit\_taskspec\_highlights.py}，结果见图~\ref{fig:app_pillars}、表~\ref{tab:app_p1} 与表~\ref{tab:app_p23}。
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.99\textwidth]{fig8_taskspec_three_pillars.pdf}
-\caption{新版任务书三大方法论支柱专项定量审计：（a）CausalMedKG 知识表现力增强与多级冗余压缩；（b）冲突感知柔性嵌入下的低/高冲突知识-数据一致性与门控衰减率；（c）四队列 MRI-Clinic 维度偏斜与自适应模态可靠性门控权重分布。}
+\caption{三项核心方法论指标专项定量审计：（a）CausalMedKG 知识表现力增强与多级冗余压缩；（b）冲突感知柔性嵌入下的低/高冲突知识-数据一致性与门控衰减率；（c）四队列 MRI-Clinic 维度偏斜与自适应模态可靠性门控权重分布。}
 \label{fig:app_pillars}
 \end{figure}
 
@@ -227,7 +227,7 @@ NACC & Graph-LLM Only & AUC & $-0.0097$ & $[-0.0162, -0.0034]$ & $0.0032$ & $0.0
 图谱节点 / 边规模 & 129{,}375 / 8{,}100{,}498 & 约 8k / 102{,}210（原始行） & \textbf{8{,}774 / 58{,}387} & 节点 -93.2\%，边 -99.3\%（子图去重 -43.7\%） \\
 KG 编码器参数量 & 16.55M & 0.54M（无文本语义） & \textbf{0.60M}（总模型 1.28M） & KG 参数较 PrimeKGL 压缩 \textbf{-96.4\%}（13.4$\times$） \\
 实体医学文本语义覆盖率 & 0\% & 0\% & \textbf{100.0\%}（1536D 文本属性） & 零样本长尾概念泛化能力显著增强 \\
-有向因果与排除性约束边 & 0 条 & 0 条 & \textbf{883 条}（含 123 条 $-1$ 排除边） & 显式打通血压-血糖-血脂-神经免疫级联 \\
+有向因果与排除性约束边 & 0 条 & 0 条 & \textbf{883 条}（含 123 条 $-1$ 排除边） & 显式建模血压-血糖-血脂-神经免疫级联 \\
 宏观全局社区抽象能力 & 无 & 无 & \textbf{40 份 Leiden 全局报告} & 节点-全局机制压缩比 \textbf{219.3:1} \\
 \bottomrule
 \end{tabular}%
@@ -262,7 +262,7 @@ NACC & \textbf{0.67:1} (64:96) & \textbf{18.06\%} & 2.97:1 (0.891) & 1.00$\times
     \item \textbf{Case 4（AIBL-MCI 纠错案例，\texttt{MCI:69}）}：真实=MCI，\textbf{本模型=MCI}（DemRKGL 错判为 NC），冲突度=0.10。正向路径含 \texttt{Cognitive impairment $\rightarrow$ Memory impairment $\rightarrow$ IL1B $\rightarrow$ Alzheimer disease} 与 \texttt{APP $\rightarrow$ Alzheimer disease}。核心推理链：\emph{``The patient exhibits mild cognitive impairment (CDR=0.5) with memory deficits linked causally to neuroimmune factors such as IL1B and APP, indicating early neurodegenerative processes consistent with Alzheimer's disease pathways.''}
 \end{enumerate}
 
-\section{OpenAI API 成本台账与 Visio 架构图提交清单}
+\section{OpenAI API 成本台账与可编辑方案图文件清单}
 表~\ref{tab:app_cost} 为项目全周期 12{,}316 次 OpenAI API 调用的精确审计汇总（来源：\texttt{results/efficiency/llm\_audit.jsonl}）。
 
 \begin{table}[h]
@@ -285,11 +285,13 @@ NACC & \textbf{0.67:1} (64:96) & \textbf{18.06\%} & 2.97:1 (0.891) & 1.00$\times
 }
 \end{table}
 
-\textbf{可编辑 Visio 方案图手工绘制与打包说明}：请作者对照 \texttt{report/visio\_specs/VISIO\_DIAGRAM\_BLUEPRINT.md} 手工在 Microsoft Visio 中绘制以下两份可编辑图件：
+{\raggedright
+\textbf{可编辑方案图文件与编译集成说明}：主论文架构图依据 \nolinkurl{report/visio_specs/VISIO_DIAGRAM_BLUEPRINT.md} 绘制为全矢量可编辑源文件（\texttt{CausalGraphRAG-Med\_方案主图与附图\_可编辑矢量合集.pptx}，同时支持导入 Visio 编辑），并导出两份高分辨率矢量图自动嵌入主论文：
 \begin{enumerate}
-    \item \texttt{visio\_main\_arch.vsdx}（方案主图）并导出矢量 PDF 至 \texttt{report/latex/figures/visio\_main\_arch.pdf}；
-    \item \texttt{visio\_submodule.vsdx}（方案附图：LangGraph 反思状态机 + 冲突门控图大模型）并导出至 \texttt{report/latex/figures/visio\_submodule.pdf}。
+    \item 方案主图（总体系统架构）：矢量 PDF 位于 \nolinkurl{report/latex/figures/visio_main_arch.pdf}（主论文图 1）；
+    \item 方案附图（LangGraph 反思状态机与冲突门控微机制）：矢量 PDF 位于 \nolinkurl{report/latex/figures/visio_submodule.pdf}（主论文图 2）。
 \end{enumerate}
-重新运行 \texttt{xelatex main.tex} 后，主论文图 1 与图 2 将自动替换为手工绘制的矢量 Visio 架构图；提交邮件（\texttt{zhangweizjut@gmail.com}，主题 \texttt{KG 大作业+姓名}）时请一并附带 \texttt{main.pdf}、本附件 PDF 与两份可编辑 \texttt{.vsdx} 源文件。
+重新编译 \texttt{xelatex main.tex} 即可自动加载上述两份矢量图件，确保主论文架构图清晰无损且可追溯编辑。
+}
 
 \end{document}

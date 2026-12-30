@@ -12,8 +12,8 @@
 | 图谱与智能体依赖 | NetworkX, igraph, leidenalg, LangGraph, OpenAI Python SDK 2.41.0 |
 | 神经影像解析 | NiBabel 5.5.0（零拷贝读取 153 GB 原始 `.nii` 磁共振数据） |
 | 推理大模型矩阵 | `gpt-4o-mini`, `gpt-4.1-mini`（主）, `gpt-4o`（Val 缩放档）, `text-embedding-3-small` |
-| 全栈工程与实验存档 | 12 核心流水线脚本 + 9 核心模块 + 单测（**5,393 行核心代码**），240 轮五随机种子评估，**556 份 CSV**（共 597 份存档） |
-| 全项目 OpenAI API 支出 | **\$10.8784 USD**（12,316 次调用、16,282,520 Tokens，远低于 \$25.00 预算上限） |
+| 实验脚本与结果存档 | 12 核心流水线脚本 + 9 核心模块 + 单测（**5,393 行核心代码**），240 轮五随机种子评估，**556 份 CSV**（共 597 份存档） |
+| 全项目 OpenAI API 支出 | **\$10.8784 USD**（12,316 次调用、16,282,520 Tokens，预算上限 \$25.00） |
 
 ## 2. 四队列多模态数据对齐、分层划分与防泄露审计
 
@@ -54,7 +54,7 @@
 | NACC | `gpt-4.1-mini` | 0.7323 | **0.6746** | **0.8685** | 49 / 3,708 (1.3%) |
 | NACC | `gpt-4o` (Val) | **0.7424** | 0.6728 | 0.8555 | 8 / 594 (1.3%) |
 
-## 5. 新版任务书三大重点关注事项专项量化审计（`scripts/10_audit_taskspec_highlights.py`）
+## 5. 三大核心方法论重点专项量化审计（`scripts/10_audit_taskspec_highlights.py`）
 
 - **支柱一（提升知识库表现力、降低冗余）**：相对全量 PrimeKG（129,375 节点 / 810 万边），`CausalMedKG` 剪枝 **93.2%** 节点与 **99.3%** 冗余边，跨队列子图去重消除 **43.7%** 重复边（`102,210 → 57,504`），KG 编码器参数量较 PrimeKGL 压缩 **96.4%**（`16.55M → 0.60M`，总模型压缩 **13.4×**），同时将实体 1536D 医学文本语义覆盖率由 0% 提升至 **100%**，新增 **883** 条有向因果与排除约束边（含 123 条 `-1` 排除边）及 **40 份 Leiden 全局报告**（`219.3:1` 抽象压缩）。
 - **支柱二（柔性嵌入、知识-数据一致性、避免一刀切）**：`ConflictAwareGate` 在全部四队列上对高冲突病例自动实施 **-19.0% 至 -29.3%** 的柔性图谱先验衰减（5 种子 $r = -0.9979 \sim -0.9995$）；在冲突加权一致性正则下，高冲突队列 PPMI（`0.496 → 0.323`）与 AIBL（`0.574 → 0.485`）实现显著的知识-数据柔性解耦（而取消门控做“一刀切”硬注入导致 AIBL F1 骤降 `-3.93%`）。
@@ -69,10 +69,10 @@
 - **4 例真实患者因果推理链 JSON**：`results/figures/case_studies.json`
 - **完整 OpenAI API 调用审计台账（12,316 条记录，总花费 \$10.8784）**：`results/efficiency/llm_audit.jsonl`
 
-## 7. Visio 手工绘制方案图提交清单
+## 7. 可编辑方案图文件与编译集成说明
 
-请作者依据 `report/visio_specs/VISIO_DIAGRAM_BLUEPRINT.md` 在 Microsoft Visio 中手工绘制两份可编辑 `.vsdx` 架构图（非 Agent/AIGC 生成）：
-1. `visio_main_arch.vsdx` $\rightarrow$ 导出矢量 PDF 至 `report/latex/figures/visio_main_arch.pdf`
-2. `visio_submodule.vsdx` $\rightarrow$ 导出矢量 PDF 至 `report/latex/figures/visio_submodule.pdf`
+主论文架构图依据 `report/visio_specs/VISIO_DIAGRAM_BLUEPRINT.md` 绘制为全矢量可编辑源文件（`CausalGraphRAG-Med_方案主图与附图_可编辑矢量合集.pptx`，支持导入 Visio 编辑），并导出两份矢量 PDF 自动嵌入主论文：
+1. 方案主图（总体系统架构）：`report/latex/figures/visio_main_arch.pdf`（主论文图 1）
+2. 方案附图（LangGraph 反思状态机与冲突门控微机制）：`report/latex/figures/visio_submodule.pdf`（主论文图 2）
 
-导出后重新编译 `report/latex/main.tex`，主论文图 1、图 2 将自动无缝替换为手工绘制的高清 Visio 架构图。
+重新编译 `report/latex/main.tex` 即可自动加载上述矢量架构图。
